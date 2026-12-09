@@ -191,7 +191,7 @@ To summarize, in PHC mode, captured cycles are converted into the adjusted PHC d
 
 %%PHC mode uses the driver's stable ART base rate plus the adjusted TSC offset and frequency scale; the periodic interval register uses the same conversion.
 
-The running hardware output must track {\ClRT} that has been disciplined to an external clock. The driver must track the ratio between ART and {\ClRT}. Using this, the driver adjusts the output frequency by making small changes to the output period. When the driver changes the output period, the new period is applied after the next event occurrence. 
+The running hardware output must track {\ClRT} that has been disciplined to an external clock. The driver must track the ratio between ART and {\ClRT}. Using this, the driver adjusts the output frequency by making small changes to the output period. When the driver changes the output period, the new period is applied after the next event occurrence.
 
 %%A running hardware output must also follow PHC discipline. The nominal CPUID crystal frequency differs from atomic time by tens of ppm on the tested platform. A PHC step re-arms the output with the first edge advanced along the originally requested period grid, so a step never shifts the waveform phase. A frequency adjustment rewrites the periodic interval register in flight (such writes latch cleanly for subsequent periods), and residual phase errors greater than the ART period, measured against the pending edge read live from the comparator, are corrected by rewriting the comparator, which moves only the pending edge and produces no glitch. Finally, a runtime-writable calibration offset shifts every programmed edge by a constant, compensating for any fixed offsets in the system.
 
