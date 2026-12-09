@@ -6,6 +6,8 @@
 # analysers that need the build tree -- checkpatch, sparse, clang-tidy -- run in
 # CI (.github/workflows/ci.yml), where the kernel headers are available.
 minimum_pre_commit_version: "3.0.0"
+# Keep the vendored IEEE class byte-for-byte identical to its upstream copy.
+exclude: ^paper/IEEEtran\.cls$
 
 repos:
   - repo: https://github.com/pre-commit/mirrors-clang-format

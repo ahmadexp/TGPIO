@@ -75,7 +75,7 @@ tgpio_snapshot_art_cycles(const struct system_time_snapshot *snapshot,
 	}
 	return false;
 }
-#define tgpio_xtstamp_realtime(xtstamp) ((xtstamp).sys_systime)
+#define tgpio_xtstamp_realtime(xtstamp)	  ((xtstamp).sys_systime)
 #define tgpio_snapshot_realtime(snapshot) ((snapshot).systime)
 #else
 static inline void
@@ -93,7 +93,7 @@ tgpio_snapshot_art_cycles(const struct system_time_snapshot *snapshot,
 	*cycles = snapshot->cycles;
 	return true;
 }
-#define tgpio_xtstamp_realtime(xtstamp) ((xtstamp).sys_realtime)
+#define tgpio_xtstamp_realtime(xtstamp)	  ((xtstamp).sys_realtime)
 #define tgpio_snapshot_realtime(snapshot) ((snapshot).real)
 #endif
 
@@ -122,17 +122,17 @@ tgpio_snapshot_art_cycles(const struct system_time_snapshot *snapshot,
 #define TGPIOCTL_EP_TOGGLE  (2u << 2)
 #define TGPIOCTL_PM	    BIT(4)
 
-#define TGPIO_ART_HW_DELAY_CYCLES 2
-#define TGPIO_OUTPUT_SAFE_TIME_NS (20 * NSEC_PER_MSEC)
+#define TGPIO_ART_HW_DELAY_CYCLES      2
+#define TGPIO_OUTPUT_SAFE_TIME_NS      (20 * NSEC_PER_MSEC)
 /* Zero selects the dynamically measured one-ART-cycle dead-band. */
-#define TGPIO_OUTPUT_PHASE_NUDGE_NS 0
-#define TGPIO_HW_DUTY_MIN_HALF_NS (50 * NSEC_PER_MSEC)
+#define TGPIO_OUTPUT_PHASE_NUDGE_NS    0
+#define TGPIO_HW_DUTY_MIN_HALF_NS      (50 * NSEC_PER_MSEC)
 #define TGPIO_HW_DUTY_SERVICE_DELAY_NS (10 * NSEC_PER_MSEC)
-#define TGPIO_CPUID_ART_LEAF	  0x15
-#define TGPIO_PHC_MAX_ADJ_PPB	  100000000L
-#define TGPIO_MIN_POLL_MS	  1u
-#define TGPIO_MIN_MMIO_SIZE	  0x38u
-#define TGPIO_INPUT_DESIRED_ON	  BIT(1) /* edge bits live in TGPIOCTL_EP */
+#define TGPIO_CPUID_ART_LEAF	       0x15
+#define TGPIO_PHC_MAX_ADJ_PPB	       100000000L
+#define TGPIO_MIN_POLL_MS	       1u
+#define TGPIO_MIN_MMIO_SIZE	       0x38u
+#define TGPIO_INPUT_DESIRED_ON	       BIT(1) /* edge bits live in TGPIOCTL_EP */
 
 enum tgpio_mode {
 	TGPIO_MODE_OFF,
@@ -318,36 +318,43 @@ MODULE_PARM_DESC(hardware_periodic_output,
 		 "Use TGPIO hardware periodic mode for PTP periodic output");
 
 module_param(software_rearm_toggle, bool, 0444);
-MODULE_PARM_DESC(software_rearm_toggle,
-		 "Use TGPIO toggle mode for software output after the initial prime (disable only for diagnosis)");
+MODULE_PARM_DESC(
+	software_rearm_toggle,
+	"Use TGPIO toggle mode for software output after the initial prime (disable only for diagnosis)");
 
 module_param(experimental_instantaneous_realtime_projection, bool, 0444);
-MODULE_PARM_DESC(experimental_instantaneous_realtime_projection,
-		 "Experiment only: use one instantaneous timekeeper state for future realtime/ART projection");
+MODULE_PARM_DESC(
+	experimental_instantaneous_realtime_projection,
+	"Experiment only: use one instantaneous timekeeper state for future realtime/ART projection");
 
 module_param(activity_log, bool, 0644);
 MODULE_PARM_DESC(activity_log,
 		 "Log input captures and output activity to the kernel journal");
 
 module_param(verbose_rounding, bool, 0644);
-MODULE_PARM_DESC(verbose_rounding,
-		 "Log the ART-cycle rounding of every output programming action: each interval refresh, phase nudge, and software-programmed edge");
+MODULE_PARM_DESC(
+	verbose_rounding,
+	"Log the ART-cycle rounding of every output programming action: each interval refresh, phase nudge, and software-programmed edge");
 
 module_param(verbose, bool, 0644);
-MODULE_PARM_DESC(verbose,
-		 "Log detail lines for every feature: input events and statistics, TDC pairing, PPS asserts, cross-timestamps, clock adjustments, output programming and rounding, one-shot, duty service, auto-polarity, and the watchdog (superset of activity_log and verbose_rounding)");
+MODULE_PARM_DESC(
+	verbose,
+	"Log detail lines for every feature: input events and statistics, TDC pairing, PPS asserts, cross-timestamps, clock adjustments, output programming and rounding, one-shot, duty service, auto-polarity, and the watchdog (superset of activity_log and verbose_rounding)");
 
 module_param(tdc, bool, 0644);
-MODULE_PARM_DESC(tdc,
-		 "Time-to-digital converter mode: pair start and stop input captures into hardware-timestamped bipolar duration measurements (negative when stop precedes start)");
+MODULE_PARM_DESC(
+	tdc,
+	"Time-to-digital converter mode: pair start and stop input captures into hardware-timestamped bipolar duration measurements (negative when stop precedes start)");
 
 module_param(tdc_start, uint, 0644);
-MODULE_PARM_DESC(tdc_start,
-		 "Which block is the TDC start input, 0 or 1; the other block is the stop input");
+MODULE_PARM_DESC(
+	tdc_start,
+	"Which block is the TDC start input, 0 or 1; the other block is the stop input");
 
 module_param(auto_polarity, bool, 0644);
-MODULE_PARM_DESC(auto_polarity,
-		 "Use a reference captured on one input block to verify the other block's output polarity and flip it automatically when inverted");
+MODULE_PARM_DESC(
+	auto_polarity,
+	"Use a reference captured on one input block to verify the other block's output polarity and flip it automatically when inverted");
 
 module_param(input0_enable, bool, 0444);
 MODULE_PARM_DESC(input0_enable,
@@ -374,41 +381,50 @@ MODULE_PARM_DESC(output1_channel,
 		 "PTP periodic-output channel for persisted output block 1");
 
 module_param(output0_period_ns, ulong, 0444);
-MODULE_PARM_DESC(output0_period_ns,
-		 "Start block 0 periodic output at load with this period in ns; 0 disables");
+MODULE_PARM_DESC(
+	output0_period_ns,
+	"Start block 0 periodic output at load with this period in ns; 0 disables");
 
 module_param(output0_duty_ns, ulong, 0444);
-MODULE_PARM_DESC(output0_duty_ns,
-		 "Block 0 persisted output on/high time in ns; 0 means 50 percent duty");
+MODULE_PARM_DESC(
+	output0_duty_ns,
+	"Block 0 persisted output on/high time in ns; 0 means 50 percent duty");
 
 module_param(output1_period_ns, ulong, 0444);
-MODULE_PARM_DESC(output1_period_ns,
-		 "Start block 1 periodic output at load with this period in ns; 0 disables");
+MODULE_PARM_DESC(
+	output1_period_ns,
+	"Start block 1 periodic output at load with this period in ns; 0 disables");
 
 module_param(output1_duty_ns, ulong, 0444);
-MODULE_PARM_DESC(output1_duty_ns,
-		 "Block 1 persisted output on/high time in ns; 0 means 50 percent duty");
+MODULE_PARM_DESC(
+	output1_duty_ns,
+	"Block 1 persisted output on/high time in ns; 0 means 50 percent duty");
 
 module_param(output_start_delay_ns, ulong, 0444);
-MODULE_PARM_DESC(output_start_delay_ns,
-		 "Optional delay from current PTP time to first persisted output edge");
+MODULE_PARM_DESC(
+	output_start_delay_ns,
+	"Optional delay from current PTP time to first persisted output edge");
 
 module_param(output_phase_offset_ns, long, 0644);
-MODULE_PARM_DESC(output_phase_offset_ns,
-		 "Calibration offset applied to programmed output edges in ns; positive moves the physical edge later. Writable at runtime; a running output converges within one or two frequency updates");
+MODULE_PARM_DESC(
+	output_phase_offset_ns,
+	"Calibration offset applied to programmed output edges in ns; positive moves the physical edge later. Writable at runtime; a running output converges within one or two frequency updates");
 
 module_param(output_phase_tolerance_ns, ulong, 0644);
-MODULE_PARM_DESC(output_phase_tolerance_ns,
-		 "Output phase dead-band in ns: 0 (default) selects one measured ART cycle; larger values request a wider dead-band; the floor is always one ART cycle");
+MODULE_PARM_DESC(
+	output_phase_tolerance_ns,
+	"Output phase dead-band in ns: 0 (default) selects one measured ART cycle; larger values request a wider dead-band; the floor is always one ART cycle");
 
 module_param_string(art_calibration, art_calibration_param,
 		    sizeof(art_calibration_param), 0444);
-MODULE_PARM_DESC(art_calibration,
-		 "ART clock mode rate source: raw (default; same-crystal, keeps the crystal's ppm error) or realtime (kernel timekeeper rate, as accurate as the system clock discipline; refined periodically)");
+MODULE_PARM_DESC(
+	art_calibration,
+	"ART clock mode rate source: raw (default; same-crystal, keeps the crystal's ppm error) or realtime (kernel timekeeper rate, as accurate as the system clock discipline; refined periodically)");
 
 module_param(rate_trim_ppb, long, 0644);
-MODULE_PARM_DESC(rate_trim_ppb,
-		 "Operator rate calibration for the art clock mode in parts per billion, applied on top of the calibrated base rate (runtime-writable): measure the output TIE slope on an instrument and write it in ns/s with its sign");
+MODULE_PARM_DESC(
+	rate_trim_ppb,
+	"Operator rate calibration for the art clock mode in parts per billion, applied on top of the calibrated base rate (runtime-writable): measure the output TIE slope on an instrument and write it in ns/s with its sign");
 
 /*
  * verbose is a superset switch: it enables the activity log, the rounding
@@ -523,15 +539,15 @@ struct tgpio_mmio_block {
 	atomic_t input_desired; /* published by enable: ON bit | edge bits */
 	int input_applied; /* reconciler-private: last programmed desired */
 	u64 last_event_count;
-	u64 input_prev_art;   /* poll_work-private input statistics */
+	u64 input_prev_art; /* poll_work-private input statistics */
 	bool input_have_prev;
-	s64 input_phase_ns;   /* last capture vs whole-second grid */
+	s64 input_phase_ns; /* last capture vs whole-second grid */
 	u64 interval_count;
 	s64 interval_last_ns;
 	s64 interval_min_ns;
 	s64 interval_max_ns;
 	s64 interval_sum_ns;
-	u64 wd_last_compv;    /* output stall watchdog state */
+	u64 wd_last_compv; /* output stall watchdog state */
 	unsigned int wd_stalls;
 	struct pps_device *pps; /* RFC 2783 source for input captures */
 	struct delayed_work oneshot_stop_work;
@@ -545,8 +561,8 @@ struct tgpio_mmio_block {
 	unsigned int output_applied_freq_gen;
 	unsigned int output_applied_flip_gen;
 	enum tgpio_output_phase output_phase;
-	u64 output_hw_first_art; /* armed COMPV; edges at first + k * piv */
-	u64 output_hw_piv;	 /* armed PIV; 0 = not in hardware periodic */
+	u64 output_hw_first_art;  /* armed COMPV; edges at first + k * piv */
+	u64 output_hw_piv;	  /* armed PIV; 0 = not in hardware periodic */
 	u64 output_hw_ckpt_compv; /* COMPV at last flop checkpoint */
 	bool output_hw_flop_high; /* tracked output level flop */
 	u64 output_high_time_ns;
@@ -566,9 +582,9 @@ struct tgpio_device {
 	struct delayed_work poll_work;
 	struct delayed_work art_refine_work;
 	struct delayed_work watchdog_work;
-	unsigned int autopol_streak;   /* poll_work-private */
+	unsigned int autopol_streak; /* poll_work-private */
 	unsigned int autopol_cooldown;
-	bool tdc_pending;  /* poll_work-private TDC pairing state */
+	bool tdc_pending; /* poll_work-private TDC pairing state */
 	unsigned int tdc_pending_block;
 	u64 tdc_pending_art;
 	u64 tdc_count;
@@ -905,9 +921,8 @@ tgpio_output_opposite_edge(enum tgpio_logical_edge edge)
 	return edge == TGPIO_EDGE_RISE ? TGPIO_EDGE_FALL : TGPIO_EDGE_RISE;
 }
 
-static u64
-tgpio_output_interval_after_edge(struct tgpio_mmio_block *mmio_block,
-				 enum tgpio_logical_edge edge)
+static u64 tgpio_output_interval_after_edge(struct tgpio_mmio_block *mmio_block,
+					    enum tgpio_logical_edge edge)
 {
 	return edge == TGPIO_EDGE_RISE ? mmio_block->output_high_time_ns :
 					 mmio_block->output_low_time_ns;
@@ -951,7 +966,8 @@ static u64 tgpio_output_min_interval_ns(u64 high_time_ns, u64 low_time_ns)
 	return min(high_time_ns, low_time_ns);
 }
 
-static bool tgpio_output_can_use_hardware(const struct tgpio_output_times *times)
+static bool
+tgpio_output_can_use_hardware(const struct tgpio_output_times *times)
 {
 	if (times->high_time_ns == times->low_time_ns)
 		return true;
@@ -1015,8 +1031,8 @@ static struct tgpio_u64_result tgpio_rescale(u64 count, u64 src_hz, u64 dst_hz)
 	return tgpio_rescale_common(count, src_hz, dst_hz, false);
 }
 
-static struct tgpio_u64_result
-tgpio_rescale_nearest(u64 count, u64 src_hz, u64 dst_hz)
+static struct tgpio_u64_result tgpio_rescale_nearest(u64 count, u64 src_hz,
+						     u64 dst_hz)
 {
 	return tgpio_rescale_common(count, src_hz, dst_hz, true);
 }
@@ -1078,8 +1094,7 @@ tgpio_ns_delta_to_cycles(s64 ns, u64 cycles_per_sec, bool round_nearest)
 	struct tgpio_u64_result cycles;
 
 	cycles = round_nearest ?
-			 tgpio_rescale_nearest(tgpio_abs_s64(ns),
-					       NSEC_PER_SEC,
+			 tgpio_rescale_nearest(tgpio_abs_s64(ns), NSEC_PER_SEC,
 					       cycles_per_sec) :
 			 tgpio_rescale(tgpio_abs_s64(ns), NSEC_PER_SEC,
 				       cycles_per_sec);
@@ -1154,9 +1169,10 @@ static struct tgpio_s64_result tgpio_phc_adjusted_to_base_delta(s64 adjusted_ns,
 	return tgpio_ok_s64(adjusted_ns < 0 ? -(s64)abs_base : (s64)abs_base);
 }
 
-static struct tgpio_phc_params
-tgpio_phc_params_make(u64 anchor_art, s64 anchor_ns, u64 base_art_hz,
-		      long scaled_ppm)
+static struct tgpio_phc_params tgpio_phc_params_make(u64 anchor_art,
+						     s64 anchor_ns,
+						     u64 base_art_hz,
+						     long scaled_ppm)
 {
 	return (struct tgpio_phc_params){
 		.anchor_art = anchor_art,
@@ -1212,8 +1228,8 @@ static struct tgpio_u64_result tgpio_phc_ns_to_art(struct tgpio_phc_params phc,
 	if (base_delta.status < 0)
 		return tgpio_err_u64(base_delta.status);
 
-	cycles = tgpio_ns_delta_to_cycles(base_delta.val, phc.base_art_hz,
-					  true);
+	cycles =
+		tgpio_ns_delta_to_cycles(base_delta.val, phc.base_art_hz, true);
 	if (cycles.status < 0)
 		return tgpio_err_u64(cycles.status);
 
@@ -1265,7 +1281,7 @@ tgpio_phc_delta_to_art_cycles(struct tgpio_phc_params phc, s64 phc_delta_ns)
 	cycles = tgpio_ns_delta_to_cycles(base.val, phc.base_art_hz, true);
 	if (cycles.status < 0 || cycles.val < 0)
 		return tgpio_err_u64(cycles.status < 0 ? cycles.status :
-						      TGPIO_E_RANGE);
+							 TGPIO_E_RANGE);
 
 	return tgpio_ok_u64((u64)cycles.val);
 }
@@ -1561,7 +1577,7 @@ static u64 tgpio_output_phase_nudge_min_ns(void)
 	}
 	if (READ_ONCE(art_frequency)) {
 		tick_ns = DIV_ROUND_CLOSEST_ULL(NSEC_PER_SEC,
-						 READ_ONCE(art_frequency));
+						READ_ONCE(art_frequency));
 		return max_t(u64, tick_ns, 1);
 	}
 
@@ -1628,7 +1644,9 @@ static struct tgpio_ns_result tgpio_art_cycles_to_realtime_delta_ns(u64 cycles)
 	struct tgpio_u64_result ns;
 
 	if (cycles_per_sec.status < 0)
-		return (struct tgpio_ns_result){ .status = cycles_per_sec.status };
+		return (struct tgpio_ns_result){
+			.status = cycles_per_sec.status
+		};
 
 	ns = tgpio_rescale_nearest(cycles, cycles_per_sec.val, NSEC_PER_SEC);
 	return (struct tgpio_ns_result){ .status = ns.status, .ns = ns.val };
@@ -1710,8 +1728,7 @@ static struct tgpio_u64_result tgpio_clock_ns_to_art(struct tgpio_device *dev,
 		return tgpio_err_u64(TGPIO_E_RANGE);
 
 	delta = tgpio_realtime_delta_to_art_cycles(
-		ns >= real_now ? (u64)(ns - real_now) :
-				 (u64)(real_now - ns));
+		ns >= real_now ? (u64)(ns - real_now) : (u64)(real_now - ns));
 	if (delta.status < 0)
 		return delta;
 	if (ns >= real_now) {
@@ -1757,7 +1774,7 @@ tgpio_clock_delta_to_art_cycles(struct tgpio_device *dev, s64 clock_delta_ns)
 	real = tgpio_clock_delta_to_real_ns(dev, clock_delta_ns);
 	if (real.status < 0 || real.val > S64_MAX)
 		return tgpio_err_u64(real.status < 0 ? real.status :
-							TGPIO_E_RANGE);
+						       TGPIO_E_RANGE);
 
 	cycles = tgpio_realtime_delta_to_art_cycles(real.val);
 	if (cycles.status < 0)
@@ -1816,8 +1833,8 @@ static struct tgpio_s64_result tgpio_clock_art_to_ns(struct tgpio_device *dev,
 		dev, art >= art_now ? art - art_now : art_now - art);
 	if (delta.status < 0 || delta.ns > S64_MAX)
 		return tgpio_err_s64(TGPIO_E_RANGE);
-	return tgpio_add_s64(real_now, art >= art_now ? (s64)delta.ns :
-						 -(s64)delta.ns);
+	return tgpio_add_s64(real_now,
+			     art >= art_now ? (s64)delta.ns : -(s64)delta.ns);
 }
 
 static struct tgpio_output_quantization
@@ -1890,8 +1907,7 @@ static int tgpio_phc_init_clock(struct tgpio_device *dev)
 		pr_info("PHC uses manual ART frequency %llu Hz\n",
 			base_art_hz.val);
 	} else {
-		base_art_hz =
-			tgpio_realtime_delta_to_art_cycles(NSEC_PER_SEC);
+		base_art_hz = tgpio_realtime_delta_to_art_cycles(NSEC_PER_SEC);
 		if (base_art_hz.status < 0)
 			return base_art_hz.status;
 		pr_info("PHC calibrated ART base frequency %llu Hz from timekeeper\n",
@@ -1914,7 +1930,10 @@ static s64 tgpio_art_cal_ema_mppb;
  * refine periods, dividing the sampling noise by the window length.
  */
 #define TGPIO_ART_CAL_RING 8
-static struct { u64 art; s64 real; } tgpio_art_cal_ring[TGPIO_ART_CAL_RING];
+static struct {
+	u64 art;
+	s64 real;
+} tgpio_art_cal_ring[TGPIO_ART_CAL_RING];
 static unsigned int tgpio_art_cal_ring_head;
 static unsigned int tgpio_art_cal_ring_count;
 
@@ -1924,7 +1943,7 @@ static unsigned int tgpio_art_cal_ring_count;
  * timekeeper's fractional-multiplier compensation instead of sampling one
  * phase of its multiplier dither.
  */
-#define TGPIO_REALTIME_RATE_RING 8
+#define TGPIO_REALTIME_RATE_RING	 8
 #define TGPIO_REALTIME_RATE_MIN_WINDOW_S 4
 struct tgpio_realtime_rate_sample {
 	u64 art;
@@ -1994,8 +2013,8 @@ static struct tgpio_art_raw_sample tgpio_sample_art_real(void)
 			return (struct tgpio_art_raw_sample){
 				.status = TGPIO_OK,
 				.art = snapshot_art,
-				.raw = ktime_to_ns(
-					tgpio_snapshot_realtime(before_snapshot)),
+				.raw = ktime_to_ns(tgpio_snapshot_realtime(
+					before_snapshot)),
 				.clock_was_set_seq =
 					before_snapshot.clock_was_set_seq,
 			};
@@ -2027,7 +2046,6 @@ static struct tgpio_art_raw_sample tgpio_sample_art_real(void)
 	}
 	return best;
 }
-
 
 static bool tgpio_art_cal_realtime(void)
 {
@@ -2109,7 +2127,7 @@ static int tgpio_art_init_clock(struct tgpio_device *dev)
 }
 
 #define TGPIO_ART_REFINE_PERIOD_S 30
-#define TGPIO_REALTIME_RESYNC_S 1
+#define TGPIO_REALTIME_RESYNC_S	  1
 
 /*
  * Periodic clock-model maintenance. In ART mode, re-derive the base rate
@@ -2122,8 +2140,8 @@ static int tgpio_art_init_clock(struct tgpio_device *dev)
  */
 static void tgpio_art_refine_work_fn(struct work_struct *work)
 {
-	struct tgpio_device *dev = container_of(
-		work, struct tgpio_device, art_refine_work.work);
+	struct tgpio_device *dev =
+		container_of(work, struct tgpio_device, art_refine_work.work);
 	struct tgpio_art_raw_sample now;
 	struct tgpio_s64_result cur_ns;
 	unsigned long flags;
@@ -2141,8 +2159,9 @@ static void tgpio_art_refine_work_fn(struct work_struct *work)
 			s64 delta_real;
 
 			oldest = tgpio_realtime_rate_ring_count <
-					 TGPIO_REALTIME_RATE_RING ?
-					 0 : tgpio_realtime_rate_ring_head;
+						 TGPIO_REALTIME_RATE_RING ?
+					 0 :
+					 tgpio_realtime_rate_ring_head;
 			if (real.clock_was_set_seq !=
 			    tgpio_realtime_rate_ring[oldest].clock_was_set_seq) {
 				/* A clock step changes phase, not the established rate. */
@@ -2155,25 +2174,25 @@ static void tgpio_art_refine_work_fn(struct work_struct *work)
 				tgpio_realtime_rate_ring_count = 0;
 				tgpio_realtime_rate_ring_head = 0;
 				write_seqlock_irqsave(&tgpio_realtime_rate_lock,
-						 flags);
+						      flags);
 				tgpio_realtime_rate_art_cycles = 0;
 				tgpio_realtime_rate_real_ns = 0;
-				write_sequnlock_irqrestore(&tgpio_realtime_rate_lock,
-						    flags);
+				write_sequnlock_irqrestore(
+					&tgpio_realtime_rate_lock, flags);
 				goto realtime_store;
 			}
-			delta_art = real.art -
-				    tgpio_realtime_rate_ring[oldest].art;
+			delta_art =
+				real.art - tgpio_realtime_rate_ring[oldest].art;
 			delta_real = real.raw -
 				     tgpio_realtime_rate_ring[oldest].real;
 			if (delta_real >= TGPIO_REALTIME_RATE_MIN_WINDOW_S *
-					  (s64)NSEC_PER_SEC) {
+						  (s64)NSEC_PER_SEC) {
 				write_seqlock_irqsave(&tgpio_realtime_rate_lock,
-						 flags);
+						      flags);
 				tgpio_realtime_rate_art_cycles = delta_art;
 				tgpio_realtime_rate_real_ns = (u64)delta_real;
-				write_sequnlock_irqrestore(&tgpio_realtime_rate_lock,
-						    flags);
+				write_sequnlock_irqrestore(
+					&tgpio_realtime_rate_lock, flags);
 				if (tgpio_log_verbose())
 					pr_info("verbose=realtime_rate delta_art=%llu window_ns=%lld\n",
 						delta_art, delta_real);
@@ -2283,8 +2302,7 @@ realtime_resched:
 
 apply:
 	write_seqlock_irqsave(&dev->phc_seqlock, flags);
-	if (dev->phc.base_art_hz != base ||
-	    dev->phc.scaled_ppm != scaled) {
+	if (dev->phc.base_art_hz != base || dev->phc.scaled_ppm != scaled) {
 		cur_ns = tgpio_phc_art_to_ns(dev->phc, now.art);
 		if (cur_ns.status < 0) {
 			write_sequnlock_irqrestore(&dev->phc_seqlock, flags);
@@ -2434,8 +2452,8 @@ static void tgpio_log_input_event(struct tgpio_mmio_block *mmio_block,
 
 	pr_info("activity=input_event block=%u channel=%u edge=%s event_count=%llu event_delta=%llu art=%llu timestamp_ns=%lld clock_mode=%s timestamp_mode=%s hardware_timestamps=%c fallback=%c\n",
 		mmio_block->index, channel,
-		tgpio_edge_bits_name(mmio_block->input_applied),
-		event_count, event_delta, art_cycles, timestamp_ns,
+		tgpio_edge_bits_name(mmio_block->input_applied), event_count,
+		event_delta, art_cycles, timestamp_ns,
 		tgpio_clock_mode_name(clock_mode),
 		tgpio_timestamp_mode_name(timestamp_mode),
 		hardware_timestamps ? 'Y' : 'N', fallback ? 'Y' : 'N');
@@ -2573,8 +2591,7 @@ static void tgpio_auto_polarity_check(struct tgpio_device *dev,
 				      struct tgpio_mmio_block *in_block,
 				      s64 capture_phc_ns)
 {
-	struct tgpio_mmio_block *out =
-		&dev->mmio_blocks[in_block->index ^ 1];
+	struct tgpio_mmio_block *out = &dev->mmio_blocks[in_block->index ^ 1];
 	struct tgpio_output_desired desired;
 	unsigned long flags;
 	u64 period;
@@ -2591,8 +2608,7 @@ static void tgpio_auto_polarity_check(struct tgpio_device *dev,
 	desired = tgpio_output_desired_get(out);
 	if (desired.run != TGPIO_OUTPUT_RUNNING || !desired.period_ns ||
 	    desired.high_time_ns != desired.low_time_ns ||
-	    desired.first_edge_ns < 0 ||
-	    capture_phc_ns < desired.first_edge_ns)
+	    desired.first_edge_ns < 0 || capture_phc_ns < desired.first_edge_ns)
 		return;
 
 	if (dev->autopol_cooldown) {
@@ -2639,8 +2655,7 @@ static void tgpio_auto_polarity_check(struct tgpio_device *dev,
 
 #if IS_ENABLED(CONFIG_PPS)
 /* Feed input captures to the RFC 2783 PPS API in the realtime domain. */
-static void tgpio_pps_emit(struct tgpio_mmio_block *mmio_block,
-			   u64 art_cycles)
+static void tgpio_pps_emit(struct tgpio_mmio_block *mmio_block, u64 art_cycles)
 {
 	struct tgpio_u64_result real;
 	struct pps_event_time pet = {};
@@ -2678,8 +2693,7 @@ static void tgpio_pps_register(struct tgpio_device *dev)
 		if (mmio_block->mode != TGPIO_MODE_INPUT)
 			continue;
 		snprintf(info.name, sizeof(info.name), "tgpio%u", i);
-		mmio_block->pps =
-			pps_register_source(&info, PPS_CAPTUREASSERT);
+		mmio_block->pps = pps_register_source(&info, PPS_CAPTUREASSERT);
 		if (IS_ERR(mmio_block->pps)) {
 			pr_warn("PPS source registration failed for block %u\n",
 				i);
@@ -2700,8 +2714,7 @@ static void tgpio_pps_unregister(struct tgpio_device *dev)
 	}
 }
 #else
-static void tgpio_pps_emit(struct tgpio_mmio_block *mmio_block,
-			   u64 art_cycles)
+static void tgpio_pps_emit(struct tgpio_mmio_block *mmio_block, u64 art_cycles)
 {
 }
 static void tgpio_pps_register(struct tgpio_device *dev)
@@ -2864,8 +2877,8 @@ static void tgpio_poll_work(struct work_struct *work)
 
 		if (cap.event_count != mmio_block->last_event_count) {
 			unsigned int channel;
-			u64 event_delta = cap.event_count -
-					  mmio_block->last_event_count;
+			u64 event_delta =
+				cap.event_count - mmio_block->last_event_count;
 
 			mmio_block->last_event_count = cap.event_count;
 			channel = tgpio_channel_for_mmio_block(dev, i,
@@ -2875,8 +2888,7 @@ static void tgpio_poll_work(struct work_struct *work)
 					 event_delta);
 			tgpio_input_stats_update(dev, mmio_block,
 						 cap.art_cycles);
-			tgpio_tdc_capture(dev, i, cap.art_cycles,
-					  event_delta);
+			tgpio_tdc_capture(dev, i, cap.art_cycles, event_delta);
 			tgpio_pps_emit(mmio_block, cap.art_cycles);
 		}
 
@@ -2971,9 +2983,8 @@ static void tgpio_log_rounding_edge(struct tgpio_device *dev,
 	if (compare_art > U64_MAX - TGPIO_ART_HW_DELAY_CYCLES)
 		return;
 
-	back = tgpio_clock_phc_art_to_ns(dev,
-					 compare_art +
-						 TGPIO_ART_HW_DELAY_CYCLES);
+	back = tgpio_clock_phc_art_to_ns(
+		dev, compare_art + TGPIO_ART_HW_DELAY_CYCLES);
 	if (back.status < 0)
 		return;
 	back = tgpio_add_s64(back.val, -READ_ONCE(output_phase_offset_ns));
@@ -3015,11 +3026,9 @@ tgpio_clock_ns_to_compare_art(struct tgpio_device *dev, s64 edge_time_ns)
 	return art;
 }
 
-static enum tgpio_status
-tgpio_program_output_edge(struct tgpio_device *dev,
-			  struct tgpio_mmio_block *mmio_block,
-			  ktime_t edge_time, u32 edge_bits,
-			  const char *rounding_event)
+static enum tgpio_status tgpio_program_output_edge(
+	struct tgpio_device *dev, struct tgpio_mmio_block *mmio_block,
+	ktime_t edge_time, u32 edge_bits, const char *rounding_event)
 {
 	struct tgpio_u64_result art =
 		tgpio_clock_ns_to_compare_art(dev, ktime_to_ns(edge_time));
@@ -3197,9 +3206,9 @@ static int tgpio_arm_hardware_periodic(struct tgpio_device *dev,
 	u64 initial_piv;
 	u32 ctrl;
 
-	if (first_art.status < 0 || high_art.status < 0 ||
-	    low_art.status < 0 || !high_art.val || !low_art.val ||
-	    high_art.val > U64_MAX / 4 || low_art.val > U64_MAX / 4)
+	if (first_art.status < 0 || high_art.status < 0 || low_art.status < 0 ||
+	    !high_art.val || !low_art.val || high_art.val > U64_MAX / 4 ||
+	    low_art.val > U64_MAX / 4)
 		return -ENODEV;
 
 	ctrl = tgpio_ctl_without(tgpio_read_ctl(mmio_block), TGPIOCTL_EN);
@@ -3249,8 +3258,8 @@ static int tgpio_arm_hardware_periodic(struct tgpio_device *dev,
 						period_cycles) +
 				      1;
 
-			if (periods > div64_u64(U64_MAX - first_art.val,
-						period_cycles))
+			if (periods >
+			    div64_u64(U64_MAX - first_art.val, period_cycles))
 				return -ENODEV;
 			first_art.val += periods * period_cycles;
 			tgpio_log_output_late_push(dev, mmio_block, periods);
@@ -3279,8 +3288,7 @@ static int tgpio_arm_hardware_periodic(struct tgpio_device *dev,
 	mmio_block->output_hw_ckpt_compv = first_art.val;
 
 	tgpio_log_output_hw_periodic(dev, mmio_block, first_edge_ns,
-				     high_time_ns, first_art.val,
-				     initial_piv);
+				     high_time_ns, first_art.val, initial_piv);
 	tgpio_write_ctl(mmio_block, tgpio_ctl_with(ctrl, TGPIOCTL_EN));
 	if (!asymmetric)
 		tgpio_log_output_quantization(dev, mmio_block, first_edge_ns,
@@ -3295,8 +3303,8 @@ static int tgpio_arm_hardware_periodic(struct tgpio_device *dev,
 
 struct tgpio_hw_phase {
 	enum tgpio_status status;
-	s64 pending_ns; /* next hardware edge, PHC time */
-	s64 error_ns;	/* pending_ns minus nearest half-period grid point */
+	s64 pending_ns;	 /* next hardware edge, PHC time */
+	s64 error_ns;	 /* pending_ns minus nearest half-period grid point */
 	bool nudge_safe; /* pending far enough away to rewrite COMPV */
 };
 
@@ -3323,15 +3331,14 @@ tgpio_hw_periodic_phase_get(struct tgpio_device *dev,
 	if (!compv || compv > U64_MAX - TGPIO_ART_HW_DELAY_CYCLES)
 		return (struct tgpio_hw_phase){ .status = TGPIO_E_RANGE };
 
-	pending = tgpio_clock_art_to_ns(dev,
-					compv + TGPIO_ART_HW_DELAY_CYCLES);
+	pending = tgpio_clock_art_to_ns(dev, compv + TGPIO_ART_HW_DELAY_CYCLES);
 	now = tgpio_clock_now_ns(dev);
 	if (pending.status < 0 || now.status < 0 || now.val < 0)
 		return (struct tgpio_hw_phase){ .status = TGPIO_E_RANGE };
 
 	/* Back into the logical edge-time domain the grid lives in. */
-	pending = tgpio_add_s64(pending.val,
-				-READ_ONCE(output_phase_offset_ns));
+	pending =
+		tgpio_add_s64(pending.val, -READ_ONCE(output_phase_offset_ns));
 	if (pending.status < 0 || pending.val < grid_start_ns)
 		return (struct tgpio_hw_phase){ .status = TGPIO_E_RANGE };
 
@@ -3370,8 +3377,8 @@ tgpio_hw_periodic_phase_get(struct tgpio_device *dev,
 			if (exact.status == TGPIO_OK && exact.ns <= S64_MAX) {
 				s64 e = late ? (s64)exact.ns : -(s64)exact.ns;
 
-				pending = tgpio_ok_s64(pending.val - err_ns +
-						       e);
+				pending =
+					tgpio_ok_s64(pending.val - err_ns + e);
 				if (pending.status == TGPIO_OK)
 					err_ns = e;
 			}
@@ -3461,10 +3468,10 @@ static int tgpio_arm_output(struct tgpio_device *dev,
 	 * tracked flop and enables toggle mode.
 	 */
 	if (mode != TGPIO_OUTPUT_HARDWARE &&
-	    tgpio_program_output_edge(
-		    dev, mmio_block, ns_to_ktime(prime_edge_ns),
-		    tgpio_output_edge_bits(TGPIO_EDGE_FALL),
-		    "software_prime") != TGPIO_OK) {
+	    tgpio_program_output_edge(dev, mmio_block,
+				      ns_to_ktime(prime_edge_ns),
+				      tgpio_output_edge_bits(TGPIO_EDGE_FALL),
+				      "software_prime") != TGPIO_OK) {
 		tgpio_disable_output_hw(mmio_block);
 		return -ENODEV;
 	}
@@ -3519,25 +3526,25 @@ static void tgpio_log_output_arm(struct tgpio_device *dev,
 	if (desired->mode != TGPIO_OUTPUT_HARDWARE) {
 		pr_info("activity=output_arm block=%u channel=%u mode=%s requested_period_ns=%llu high_time_ns=%llu low_time_ns=%llu requested_first_edge_ns=%lld armed_first_edge_ns=%lld start_adjust_ns=%lld prime_edge_ns=%lld\n",
 			mmio_block->index, channel,
-			tgpio_output_mode_name(desired->mode), desired->period_ns,
-			desired->high_time_ns, desired->low_time_ns,
-			desired->first_edge_ns, timing->first_edge_ns,
-			start_adjust_ns, timing->prime_edge_ns);
+			tgpio_output_mode_name(desired->mode),
+			desired->period_ns, desired->high_time_ns,
+			desired->low_time_ns, desired->first_edge_ns,
+			timing->first_edge_ns, start_adjust_ns,
+			timing->prime_edge_ns);
 		return;
 	}
 
 	quant = tgpio_output_quantization_get(dev, desired->period_ns,
-					       desired->high_time_ns);
+					      desired->high_time_ns);
 
 	if (quant.status < 0) {
 		pr_info("activity=output_arm block=%u channel=%u mode=%s requested_period_ns=%llu high_time_ns=%llu low_time_ns=%llu quantization_status=%d requested_first_edge_ns=%lld armed_first_edge_ns=%lld start_adjust_ns=%lld prime_edge_ns=%lld\n",
 			mmio_block->index, channel,
 			tgpio_output_mode_name(desired->mode),
 			desired->period_ns, desired->high_time_ns,
-			desired->low_time_ns,
-			quant.status, desired->first_edge_ns,
-			timing->first_edge_ns, start_adjust_ns,
-			timing->prime_edge_ns);
+			desired->low_time_ns, quant.status,
+			desired->first_edge_ns, timing->first_edge_ns,
+			start_adjust_ns, timing->prime_edge_ns);
 		return;
 	}
 
@@ -3548,9 +3555,8 @@ static void tgpio_log_output_arm(struct tgpio_device *dev,
 		quant.clock_half_period_ns, quant.art_half_period_cycles,
 		quant.actual_half_period_ns, quant.actual_period_ns,
 		quant.half_period_error_ns, quant.period_error_ns,
-		quant.period_split_error_ns,
-		desired->first_edge_ns, timing->first_edge_ns,
-		start_adjust_ns, timing->prime_edge_ns);
+		quant.period_split_error_ns, desired->first_edge_ns,
+		timing->first_edge_ns, start_adjust_ns, timing->prime_edge_ns);
 }
 
 static void tgpio_log_output_hw_periodic(struct tgpio_device *dev,
@@ -3658,8 +3664,8 @@ static void tgpio_log_output_stop(struct tgpio_device *dev,
 
 	channel = tgpio_channel_for_mmio_block(dev, mmio_block->index,
 					       PTP_PF_PEROUT);
-	pr_info("activity=output_stop block=%u channel=%u\n",
-		mmio_block->index, channel);
+	pr_info("activity=output_stop block=%u channel=%u\n", mmio_block->index,
+		channel);
 }
 
 /* Precise wake only: hand off to process context, touch no hardware. */
@@ -3741,9 +3747,10 @@ tgpio_hw_periodic_write_compv_paused(struct tgpio_mmio_block *mmio_block,
  * once it drifts past the tolerance, so no waveform restart is ever needed
  * in steady state.
  */
-static void tgpio_hw_periodic_apply_freq(struct tgpio_device *dev,
-					 struct tgpio_mmio_block *mmio_block,
-					 const struct tgpio_output_desired *desired)
+static void
+tgpio_hw_periodic_apply_freq(struct tgpio_device *dev,
+			     struct tgpio_mmio_block *mmio_block,
+			     const struct tgpio_output_desired *desired)
 {
 	struct tgpio_u64_result piv = tgpio_clock_delta_to_art_cycles(
 		dev, mmio_block->output_high_time_ns);
@@ -3771,9 +3778,8 @@ static void tgpio_hw_periodic_apply_freq(struct tgpio_device *dev,
 		tgpio_log_rounding_interval(dev, mmio_block, piv.val);
 	}
 
-	phase = tgpio_hw_periodic_phase_get(dev, mmio_block,
-					    desired->first_edge_ns,
-					    desired->high_time_ns);
+	phase = tgpio_hw_periodic_phase_get(
+		dev, mmio_block, desired->first_edge_ns, desired->high_time_ns);
 	if (phase.status < 0)
 		return;
 
@@ -3948,11 +3954,11 @@ static void tgpio_hw_duty_service(struct tgpio_device *dev,
 	if (delay_clock < (s64)TGPIO_HW_DUTY_SERVICE_DELAY_NS)
 		delay_clock = TGPIO_HW_DUTY_SERVICE_DELAY_NS;
 	delay_real = tgpio_clock_delta_to_real_ns(dev, delay_clock);
-	tgpio_output_wake_at(
-		mmio_block,
-		ktime_add_ns(ktime_get_real(),
-			     delay_real.status < 0 ? 100 * NSEC_PER_MSEC :
-						     delay_real.val));
+	tgpio_output_wake_at(mmio_block,
+			     ktime_add_ns(ktime_get_real(),
+					  delay_real.status < 0 ?
+						  100 * NSEC_PER_MSEC :
+						  delay_real.val));
 }
 
 /* Sole writer of output hardware + the per-edge timer. */
@@ -4004,8 +4010,7 @@ static void tgpio_output_work(struct work_struct *work)
 		mmio_block->output_applied_freq_gen = desired.freq_gen;
 		if (mmio_block->output_phase ==
 		    TGPIO_OUTPUT_HARDWARE_PERIODIC) {
-			tgpio_hw_periodic_apply_freq(dev, mmio_block,
-						     &desired);
+			tgpio_hw_periodic_apply_freq(dev, mmio_block, &desired);
 			return;
 		}
 		if (mmio_block->output_phase == TGPIO_OUTPUT_HW_DUTY)
@@ -4055,16 +4060,17 @@ static void tgpio_output_work(struct work_struct *work)
 
 	interval = tgpio_clock_delta_to_real_ns(dev, next_interval_ns);
 	if (tgpio_program_output_edge(dev, mmio_block, next_edge, edge_bits,
-			       edge == TGPIO_EDGE_RISE ? "software_rising" :
-						       "software_falling") !=
-		    TGPIO_OK ||
+				      edge == TGPIO_EDGE_RISE ?
+					      "software_rising" :
+					      "software_falling") != TGPIO_OK ||
 	    interval.status < 0 || interval.val == 0) {
 		hrtimer_cancel(&mmio_block->output_timer);
 		tgpio_disable_output_hw(mmio_block);
 		return;
 	}
 
-	mmio_block->output_next_edge = ktime_add_ns(next_edge, next_interval_ns);
+	mmio_block->output_next_edge =
+		ktime_add_ns(next_edge, next_interval_ns);
 	mmio_block->output_next_edge_type = tgpio_output_opposite_edge(edge);
 	mmio_block->output_phase = TGPIO_OUTPUT_TOGGLE;
 	tgpio_log_output_edge(dev, mmio_block, next_edge, edge_bits,
@@ -4097,9 +4103,8 @@ static void tgpio_disable_output(struct tgpio_mmio_block *mmio_block)
 /* Publish a new running output config and schedule the work to reconcile it. */
 static void tgpio_output_publish(struct tgpio_mmio_block *mmio_block,
 				 enum tgpio_output_run run,
-				 enum tgpio_output_mode mode,
-				 u64 period_ns, u64 high_time_ns,
-				 u64 low_time_ns,
+				 enum tgpio_output_mode mode, u64 period_ns,
+				 u64 high_time_ns, u64 low_time_ns,
 				 s64 first_edge_ns)
 {
 	unsigned long flags;
@@ -4164,11 +4169,11 @@ static int tgpio_config_output_values(struct tgpio_device *dev,
 		return -ENODEV;
 
 	/* Validate the timing up front; output_work recomputes it on reconcile. */
-	if (tgpio_prepare_output_timing(dev,
-					tgpio_output_min_interval_ns(
-						times.high_time_ns,
-						times.low_time_ns),
-					times.period_ns, mode, first_edge_ns)
+	if (tgpio_prepare_output_timing(
+		    dev,
+		    tgpio_output_min_interval_ns(times.high_time_ns,
+						 times.low_time_ns),
+		    times.period_ns, mode, first_edge_ns)
 		    .status < 0)
 		return -ENODEV;
 
@@ -4228,7 +4233,8 @@ static int tgpio_start_persistent_input(struct tgpio_device *dev,
 
 	pr_info("persisted input capture enabled block=%u channel=%u edge=%s\n",
 		block_index, channel,
-		tgpio_edge_bits_name(dev->mmio_blocks[block_index].input_edge_bits));
+		tgpio_edge_bits_name(
+			dev->mmio_blocks[block_index].input_edge_bits));
 	return 0;
 }
 
@@ -4251,8 +4257,7 @@ static int tgpio_start_persistent_output(struct tgpio_device *dev,
 		if (now.status < 0 || now.val < 0)
 			return -ENODEV;
 
-		first_edge = tgpio_add_s64(now.val,
-					   (s64)output_start_delay_ns);
+		first_edge = tgpio_add_s64(now.val, (s64)output_start_delay_ns);
 		if (first_edge.status < 0 || first_edge.val < 0)
 			return -ERANGE;
 
@@ -4265,7 +4270,8 @@ static int tgpio_start_persistent_output(struct tgpio_device *dev,
 		return ret;
 
 	pr_info("persisted output enabled block=%u channel=%u period_ns=%llu duty_ns=%llu start_delay_ns=%lu\n",
-		block_index, channel, period_ns, duty_ns, output_start_delay_ns);
+		block_index, channel, period_ns, duty_ns,
+		output_start_delay_ns);
 	return 0;
 }
 
@@ -4304,9 +4310,8 @@ static int tgpio_start_persistent_operations(struct tgpio_device *dev)
 			tgpio_edge_bits_name(
 				dev->mmio_blocks[start_block].input_edge_bits),
 			start_block ^ 1,
-			tgpio_edge_bits_name(
-				dev->mmio_blocks[start_block ^ 1]
-					.input_edge_bits));
+			tgpio_edge_bits_name(dev->mmio_blocks[start_block ^ 1]
+						     .input_edge_bits));
 	}
 
 	for (i = 0; i < ARRAY_SIZE(dev->mmio_blocks); i++) {
@@ -4418,8 +4423,8 @@ static int tgpio_ptp_enable(struct ptp_clock_info *ptp,
  */
 static void tgpio_watchdog_work_fn(struct work_struct *work)
 {
-	struct tgpio_device *dev = container_of(
-		work, struct tgpio_device, watchdog_work.work);
+	struct tgpio_device *dev =
+		container_of(work, struct tgpio_device, watchdog_work.work);
 	unsigned int i;
 
 	for (i = 0; i < ARRAY_SIZE(dev->mmio_blocks); i++) {
@@ -4431,8 +4436,7 @@ static void tgpio_watchdog_work_fn(struct work_struct *work)
 		    (mmio_block->output_phase !=
 			     TGPIO_OUTPUT_HARDWARE_PERIODIC &&
 		     mmio_block->output_phase != TGPIO_OUTPUT_HW_DUTY) ||
-		    !READ_ONCE(mmio_block->output_hw_piv) ||
-		    !mmio_block->regs)
+		    !READ_ONCE(mmio_block->output_hw_piv) || !mmio_block->regs)
 			continue;
 
 		compv = tgpio_read_compv(mmio_block);
@@ -4449,7 +4453,8 @@ static void tgpio_watchdog_work_fn(struct work_struct *work)
 		if (tgpio_log_verbose())
 			pr_info("verbose=watchdog block=%u state=stuck compv=%llu stalled_s=%u\n",
 				i, compv,
-				mmio_block->wd_stalls * TGPIO_WATCHDOG_PERIOD_S);
+				mmio_block->wd_stalls *
+					TGPIO_WATCHDOG_PERIOD_S);
 		period_s = div64_u64(2 * mmio_block->output_high_time_ns,
 				     NSEC_PER_SEC);
 		if ((u64)mmio_block->wd_stalls * TGPIO_WATCHDOG_PERIOD_S >
@@ -4507,10 +4512,10 @@ static int tgpio_ptp_getcrosststamp(struct ptp_clock_info *ptp,
 		ns_to_ktime(raw_before + (raw_after - raw_before) / 2);
 
 	if (tgpio_log_verbose())
-		pr_info_ratelimited("verbose=crosststamp device_ns=%lld realtime_ns=%lld monoraw_ns=%lld\n",
-				    ktime_to_ns(cts->device),
-				    ktime_to_ns(real),
-				    ktime_to_ns(cts->sys_monoraw));
+		pr_info_ratelimited(
+			"verbose=crosststamp device_ns=%lld realtime_ns=%lld monoraw_ns=%lld\n",
+			ktime_to_ns(cts->device), ktime_to_ns(real),
+			ktime_to_ns(cts->sys_monoraw));
 	return 0;
 }
 
@@ -4526,7 +4531,7 @@ static int tgpio_ptp_getcrosststamp(struct ptp_clock_info *ptp,
 static int (*tgpio_do_adjtimex)(struct __kernel_timex *txc);
 
 /* NTP frequency limit: 500 ppm, as ppb for max_adj and scaled for timex. */
-#define TGPIO_REALTIME_MAX_ADJ_PPB 500000
+#define TGPIO_REALTIME_MAX_ADJ_PPB    500000
 #define TGPIO_REALTIME_MAX_SCALED_PPM (500L << 16)
 
 static void tgpio_resolve_do_adjtimex(void)
@@ -4646,8 +4651,7 @@ static int tgpio_ptp_settime64(struct ptp_clock_info *ptp,
 
 	write_seqlock_irqsave(&dev->phc_seqlock, flags);
 	old = tgpio_phc_art_to_ns(dev->phc, art.val);
-	dev->phc = tgpio_phc_params_make(art.val, ns,
-					 dev->phc.base_art_hz,
+	dev->phc = tgpio_phc_params_make(art.val, ns, dev->phc.base_art_hz,
 					 dev->phc.scaled_ppm);
 	write_sequnlock_irqrestore(&dev->phc_seqlock, flags);
 
@@ -4747,8 +4751,8 @@ static int tgpio_ptp_adjfine(struct ptp_clock_info *ptp, long scaled_ppm)
 		write_sequnlock_irqrestore(&dev->phc_seqlock, flags);
 		return -ERANGE;
 	}
-	dev->phc = tgpio_phc_params_make(art.val, now.val,
-					 dev->phc.base_art_hz, scaled_ppm);
+	dev->phc = tgpio_phc_params_make(art.val, now.val, dev->phc.base_art_hz,
+					 scaled_ppm);
 	write_sequnlock_irqrestore(&dev->phc_seqlock, flags);
 
 	if (tgpio_log_verbose())
@@ -5032,14 +5036,13 @@ static int tgpio_validate_persistent_operations(struct tgpio_device *dev)
 		}
 
 		if (output_duty_ns && !output_period_ns) {
-			pr_err("output%u_duty_ns requires output%u_period_ns\n", i,
-			       i);
+			pr_err("output%u_duty_ns requires output%u_period_ns\n",
+			       i, i);
 			return -EINVAL;
 		}
 
-		output_times = tgpio_output_times_get(output_period_ns,
-						     output_duty_ns,
-						     output_duty_ns != 0);
+		output_times = tgpio_output_times_get(
+			output_period_ns, output_duty_ns, output_duty_ns != 0);
 		if (output_period_ns && output_times.status < 0) {
 			pr_err("output%u duty configuration is invalid: period_ns=%llu duty_ns=%llu\n",
 			       i, output_period_ns, output_duty_ns);
@@ -5051,10 +5054,9 @@ static int tgpio_validate_persistent_operations(struct tgpio_device *dev)
 			return -EINVAL;
 		}
 
-		if (output_period_ns &&
-		    mmio_block->mode != TGPIO_MODE_OUTPUT) {
-			pr_err("output%u_period_ns requires mode%u=output\n",
-			       i, i);
+		if (output_period_ns && mmio_block->mode != TGPIO_MODE_OUTPUT) {
+			pr_err("output%u_period_ns requires mode%u=output\n", i,
+			       i);
 			return -EINVAL;
 		}
 
@@ -5080,8 +5082,7 @@ static int tgpio_validate_persistent_operations(struct tgpio_device *dev)
 			    tgpio_persistent_input_channel(i) ==
 				    tgpio_persistent_input_channel(j)) {
 				pr_err("input%u_channel and input%u_channel both use PTP channel %u\n",
-				       i, j,
-				       tgpio_persistent_input_channel(i));
+				       i, j, tgpio_persistent_input_channel(i));
 				return -EINVAL;
 			}
 
@@ -5150,10 +5151,9 @@ static int tgpio_register_ptp_clock(struct tgpio_device *dev)
 	 * before the driver sees the request; without it, tools that use the
 	 * strict ioctl (ts2phc) get EOPNOTSUPP while legacy requests work.
 	 */
-	dev->ptp_info.supported_extts_flags = PTP_RISING_EDGE |
-					      PTP_FALLING_EDGE |
-					      PTP_ENABLE_FEATURE |
-					      PTP_STRICT_FLAGS;
+	dev->ptp_info.supported_extts_flags =
+		PTP_RISING_EDGE | PTP_FALLING_EDGE | PTP_ENABLE_FEATURE |
+		PTP_STRICT_FLAGS;
 	dev->ptp_info.pin_config = dev->pin_config;
 	dev->ptp_info.adjfine = tgpio_ptp_adjfine;
 	dev->ptp_info.adjtime = tgpio_ptp_adjtime;
@@ -5189,8 +5189,7 @@ static int tgpio_status_show(struct seq_file *m, void *v)
 	seq_printf(m, "art_frequency: %lu Hz\n", art_frequency);
 	seq_printf(m, "activity_log: %s\n",
 		   tgpio_log_activity_on() ? "on" : "off");
-	seq_printf(m, "verbose: %s\n",
-		   tgpio_log_verbose() ? "on" : "off");
+	seq_printf(m, "verbose: %s\n", tgpio_log_verbose() ? "on" : "off");
 	seq_printf(m, "art_base_clock: %s\n",
 		   timekeeping_clocksource_has_base(CSID_X86_ART) ? "present" :
 								    "absent");
@@ -5198,10 +5197,10 @@ static int tgpio_status_show(struct seq_file *m, void *v)
 		   tgpio_snapshot_art_cycles(&snapshot, &snapshot_art) ?
 			   "present" :
 			   "absent");
-	seq_printf(m,
-		   "phc: anchor_art=%llu anchor_ns=%lld base_art_hz=%llu scaled_ppm=%ld\n",
-		   phc.anchor_art, phc.anchor_ns, phc.base_art_hz,
-		   phc.scaled_ppm);
+	seq_printf(
+		m,
+		"phc: anchor_art=%llu anchor_ns=%lld base_art_hz=%llu scaled_ppm=%ld\n",
+		phc.anchor_art, phc.anchor_ns, phc.base_art_hz, phc.scaled_ppm);
 
 	for (i = 0; i < ARRAY_SIZE(dev->mmio_blocks); i++) {
 		struct tgpio_mmio_block *mmio_block = &dev->mmio_blocks[i];
@@ -5221,34 +5220,39 @@ static int tgpio_status_show(struct seq_file *m, void *v)
 				seq_printf(m, " phase=%lldns",
 					   mmio_block->input_phase_ns);
 			if (mmio_block->interval_count)
-				seq_printf(m,
-					   " interval_last=%lldns min=%lldns max=%lldns mean=%lldns n=%llu",
-					   mmio_block->interval_last_ns,
-					   mmio_block->interval_min_ns,
-					   mmio_block->interval_max_ns,
-					   div64_s64(mmio_block->interval_sum_ns,
-						     (s64)mmio_block->interval_count),
-					   mmio_block->interval_count);
+				seq_printf(
+					m,
+					" interval_last=%lldns min=%lldns max=%lldns mean=%lldns n=%llu",
+					mmio_block->interval_last_ns,
+					mmio_block->interval_min_ns,
+					mmio_block->interval_max_ns,
+					div64_s64(
+						mmio_block->interval_sum_ns,
+						(s64)mmio_block->interval_count),
+					mmio_block->interval_count);
 		} else if (mmio_block->mode == TGPIO_MODE_OUTPUT) {
 			struct tgpio_output_desired desired =
 				tgpio_output_desired_get(mmio_block);
 			u64 output_high_time_ns =
 				desired.run == TGPIO_OUTPUT_RUNNING ?
-					READ_ONCE(mmio_block->output_high_time_ns) :
+					READ_ONCE(
+						mmio_block->output_high_time_ns) :
 					desired.high_time_ns;
 			u64 output_low_time_ns =
 				desired.run == TGPIO_OUTPUT_RUNNING ?
-					READ_ONCE(mmio_block->output_low_time_ns) :
+					READ_ONCE(
+						mmio_block->output_low_time_ns) :
 					desired.low_time_ns;
 
-			seq_printf(m,
-				   " %s mode=%s period=%lluns high_time=%lluns low_time=%lluns",
-				   desired.run == TGPIO_OUTPUT_RUNNING ?
-					   "running" :
-					   "stopped",
-				   tgpio_output_mode_name(desired.mode),
-				   desired.period_ns, output_high_time_ns,
-				   output_low_time_ns);
+			seq_printf(
+				m,
+				" %s mode=%s period=%lluns high_time=%lluns low_time=%lluns",
+				desired.run == TGPIO_OUTPUT_RUNNING ?
+					"running" :
+					"stopped",
+				tgpio_output_mode_name(desired.mode),
+				desired.period_ns, output_high_time_ns,
+				output_low_time_ns);
 			if (desired.run == TGPIO_OUTPUT_RUNNING &&
 			    desired.mode == TGPIO_OUTPUT_HARDWARE &&
 			    output_high_time_ns == output_low_time_ns &&
@@ -5259,14 +5263,14 @@ static int tgpio_status_show(struct seq_file *m, void *v)
 						output_high_time_ns);
 
 				if (quant.status >= 0)
-					seq_printf(m,
-						   " art_half_cycles=%llu actual_period=%lluns period_error=%lldns",
-						   quant.art_half_period_cycles,
-						   quant.actual_period_ns,
-						   quant.period_error_ns);
+					seq_printf(
+						m,
+						" art_half_cycles=%llu actual_period=%lluns period_error=%lldns",
+						quant.art_half_period_cycles,
+						quant.actual_period_ns,
+						quant.period_error_ns);
 				else
-					seq_printf(m,
-						   " quantization_status=%d",
+					seq_printf(m, " quantization_status=%d",
 						   quant.status);
 
 				if (READ_ONCE(mmio_block->output_hw_piv)) {
@@ -5277,14 +5281,20 @@ static int tgpio_status_show(struct seq_file *m, void *v)
 							output_high_time_ns);
 
 					if (phase.status >= 0)
-						seq_printf(m,
-							   " armed_piv=%llu phase_error=%lldns",
-							   READ_ONCE(mmio_block->output_hw_piv),
-							   phase.error_ns);
-					seq_printf(m, " tracked_level=%s",
-						   READ_ONCE(mmio_block->output_hw_flop_high) ?
-							   "high" :
-							   "low");
+						seq_printf(
+							m,
+							" armed_piv=%llu phase_error=%lldns",
+							READ_ONCE(
+								mmio_block
+									->output_hw_piv),
+							phase.error_ns);
+					seq_printf(
+						m, " tracked_level=%s",
+						READ_ONCE(
+							mmio_block
+								->output_hw_flop_high) ?
+							"high" :
+							"low");
 				}
 			}
 		}
@@ -5293,22 +5303,22 @@ static int tgpio_status_show(struct seq_file *m, void *v)
 
 	if (READ_ONCE(tdc)) {
 		if (dev->tdc_count)
-			seq_printf(m,
-				   "tdc: start=block%u stop=block%u count=%llu last=%lldns last_cycles=%llu min=%lldns max=%lldns mean=%lldns lost=%llu pending=%d\n",
-				   READ_ONCE(tdc_start) & 1,
-				   (READ_ONCE(tdc_start) & 1) ^ 1,
-				   dev->tdc_count, dev->tdc_last_ns,
-				   dev->tdc_last_cycles, dev->tdc_min_ns,
-				   dev->tdc_max_ns,
-				   div64_s64(dev->tdc_sum_ns,
-					     (s64)dev->tdc_count),
-				   dev->tdc_lost, dev->tdc_pending);
+			seq_printf(
+				m,
+				"tdc: start=block%u stop=block%u count=%llu last=%lldns last_cycles=%llu min=%lldns max=%lldns mean=%lldns lost=%llu pending=%d\n",
+				READ_ONCE(tdc_start) & 1,
+				(READ_ONCE(tdc_start) & 1) ^ 1, dev->tdc_count,
+				dev->tdc_last_ns, dev->tdc_last_cycles,
+				dev->tdc_min_ns, dev->tdc_max_ns,
+				div64_s64(dev->tdc_sum_ns, (s64)dev->tdc_count),
+				dev->tdc_lost, dev->tdc_pending);
 		else
-			seq_printf(m,
-				   "tdc: start=block%u stop=block%u count=0 lost=%llu pending=%d\n",
-				   READ_ONCE(tdc_start) & 1,
-				   (READ_ONCE(tdc_start) & 1) ^ 1,
-				   dev->tdc_lost, dev->tdc_pending);
+			seq_printf(
+				m,
+				"tdc: start=block%u stop=block%u count=0 lost=%llu pending=%d\n",
+				READ_ONCE(tdc_start) & 1,
+				(READ_ONCE(tdc_start) & 1) ^ 1, dev->tdc_lost,
+				dev->tdc_pending);
 	}
 
 	seq_printf(m, "counters: events=%lld fallbacks=%lld\n",
@@ -5348,17 +5358,17 @@ static int tgpio_qerr_snapshot_show(struct seq_file *m, void *v)
 	 */
 	if (!tgpio_snapshot_art_cycles(&before, &art_before) &&
 	    !ktime_real_to_base_clock(tgpio_snapshot_realtime(before),
-					   CSID_X86_ART, &art_before))
+				      CSID_X86_ART, &art_before))
 		return -ENODEV;
 	if (!tgpio_snapshot_art_cycles(&after, &art_after) &&
 	    !ktime_real_to_base_clock(tgpio_snapshot_realtime(after),
-					   CSID_X86_ART, &art_after))
+				      CSID_X86_ART, &art_after))
 		return -ENODEV;
 
-	seq_printf(m, "%llu,%lld,%u,%llu,%lld,%u,%llu,%llu,%u\n",
-		   art_before, ktime_to_ns(tgpio_snapshot_realtime(before)),
-		   before.clock_was_set_seq,
-		   art_after, ktime_to_ns(tgpio_snapshot_realtime(after)),
+	seq_printf(m, "%llu,%lld,%u,%llu,%lld,%u,%llu,%llu,%u\n", art_before,
+		   ktime_to_ns(tgpio_snapshot_realtime(before)),
+		   before.clock_was_set_seq, art_after,
+		   ktime_to_ns(tgpio_snapshot_realtime(after)),
 		   after.clock_was_set_seq, compv, piv, ctl);
 	return 0;
 }
@@ -5480,9 +5490,8 @@ static const struct file_operations tgpio_oneshot_fops = {
 };
 
 /* Write 1 to clear the TDC statistics. */
-static ssize_t tgpio_tdc_reset_write(struct file *file,
-				     const char __user *ubuf, size_t count,
-				     loff_t *ppos)
+static ssize_t tgpio_tdc_reset_write(struct file *file, const char __user *ubuf,
+				     size_t count, loff_t *ppos)
 {
 	struct tgpio_device *dev = file->private_data;
 	bool value;
@@ -5717,8 +5726,7 @@ static int __init tgpio_input_init(void)
 		tgpio_clock_mode_name(clock_mode),
 		tgpio_timestamp_mode_name(timestamp_mode),
 		tgpio_output_polarity_name(output_polarity),
-		hardware_periodic_output ? 'Y' : 'N',
-		activity_log ? 'Y' : 'N');
+		hardware_periodic_output ? 'Y' : 'N', activity_log ? 'Y' : 'N');
 	return 0;
 
 err_cleanup:
