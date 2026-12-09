@@ -2,7 +2,7 @@
 
 Author: Ahmad Byagowi
 
-Experimental Windows port of the TGPIO driver's hardware layer: a
+Windows implementation of the TGPIO driver's hardware layer: a
 root-enumerated KMDF driver (`tgpio.sys`) plus a user-mode control tool
 (`tgpioctl.exe`). Like the Linux reference driver, it does **not** depend on
 firmware ACPI enumeration -- the MMIO bases are registry parameters with the
@@ -13,6 +13,77 @@ Linux: the kernel driver is a thin deterministic hardware layer that deals
 only in raw ART cycles (derived from the invariant TSC via CPUID leaf 0x15
 and `IA32_TSC_ADJUST`), and exposes a TSC-bracketed precise crosststamp.
 All wall-clock math lives in `tgpioctl`.
+
+## Microsoft-signed driver, version 18.0.0.4
+
+[Download the signed x64 release](https://github.com/ahmadexp/TGPIO/releases/tag/windows-18.0.0.4)
+or use the identical files in [releases/18.0.0.4](releases/18.0.0.4).
+The driver catalog is signed by **Microsoft Windows Hardware Compatibility
+Publisher**. Microsoft approved the package for **Windows 11 Client 25H2 x64**.
+The package retains Ahmad Byagowi as its provider and author.
+
+The release includes the original signed SYS, INF, catalog and icon, the
+matching `tgpioctl.exe`, checksums, license and release metadata. A source build
+produces a new binary and needs its own signing process.
+
+### Install the signed release
+
+Open an x64 PowerShell as Administrator from this directory:
+
+```powershell
+# ASUS Pro WS W890E-SAGE SE
+.\Install-SignedDriver.ps1 -Profile W890
+
+# ASUS ROG MAXIMUS Z890 EXTREME
+.\Install-SignedDriver.ps1 -Profile Z890
+```
+
+Choose the profile for the actual motherboard. The installer verifies the
+package checksums and Microsoft catalog, creates or locates `ROOT\TGPIO`,
+keeps the device disabled while binding the driver and setting the address
+profile, then enables it and reads both blocks. It does not change boot or
+Windows security settings and does not arm either pin.
+
+To check the package and motherboard without installing:
+
+```powershell
+.\Install-SignedDriver.ps1 -Profile W890 -ValidateOnly
+```
+
+| Profile | Motherboard | Block 0 | Block 1 | Signed-driver validation |
+|---|---|---|---|---|
+| W890 | ASUS Pro WS W890E-SAGE SE, BIOS 0603 | `0xF6801210` | `0xF6801310` | Wired loopback before and after warm restart; 10 captured rising edges per run, all nine intervals 25,000,000 ART ticks |
+| Z890 | ASUS ROG MAXIMUS Z890 EXTREME, BIOS 3401 | `0xFE001210` | `0xFE001310` | Driver installation and read-only interface checks on Windows build 26300; loopback and warm restart remain unqualified |
+
+**ACPI advertising is optional.** The Z890 validation system does not expose
+the TGPIO ACPI nodes. A missing ACPI device does not establish absence of the
+hardware. Verify the actual address and pin configuration on other boards.
+
+The signed INF contains the W890 defaults. The installer applies the Z890
+profile through supported service parameters before starting the device,
+without modifying any signed file. Use the installer again for future package
+reinstallations so the correct profile is reapplied.
+
+Windows can retain an old test-signed package when its INF is identical to
+the signed release. If the installer reports that condition, identify only
+the TGPIO `oemNN.inf` in Device Manager or `pnputil /enum-drivers`, export it
+for recovery, then uninstall that package before rerunning the installer:
+
+```powershell
+# Substitute the actual TGPIO package name. Do not use another device's INF.
+pnputil /export-driver oemNN.inf C:\TGPIO-backup
+pnputil /delete-driver oemNN.inf /uninstall
+```
+
+### Timing and feature coverage
+
+The signed driver can load with Memory Integrity running. **Precision ART/TSC
+timing still requires a boot without the Windows hypervisor.** A successful
+installation or `info` query does not qualify timing in a virtualized boot.
+The W890 loopback checks ran with test signing off in temporary bare-metal
+boots; normal Windows protections were restored afterward. These checks
+measure raw ART intervals and do not establish external UTC accuracy or
+Secure Boot qualification.
 
 ## Scope (v1 bring-up)
 
@@ -85,7 +156,7 @@ The `Windows signing package` workflow builds this same package on a Windows
 runner and retains its logs and artifacts. It does not hold a signing key,
 install the driver, or upload a submission to Microsoft.
 
-## Install (test machine only)
+## Install a locally built test package
 
 The build test-signs the driver. Enable test signing once and reboot:
 
@@ -118,14 +189,16 @@ Client SKUs often report the TSC/ART ratio but not the crystal frequency
 in CPUID leaf 0x15; if `tgpioctl info` fails to start, set
 `ArtFrequencyHz` (e.g. 38400000 for a 38.4 MHz crystal).
 
-## Windows machine prep
+## Timing test environment
+
+For a deliberate timing qualification boot:
 
 - **Disable Hyper-V / virtualization-based security** (Memory Integrity /
   Core Isolation, WSL2, Hyper-V features). Under a hypervisor the TSC can
   be offset or virtualized, which silently breaks the TSC-to-ART
   correlation this driver depends on. Bare metal only.
-- Enable test signing (below) and expect kernel debugging to be handy:
-  `bcdedit /debug on` plus KDNET if a second box is available.
+- A locally built test package requires test signing. The Microsoft-signed
+  release above does not require a test certificate or test signing.
 - The TGPIO MMIO blocks must not be power-gated by firmware; use the same
   BIOS settings as the Linux DUT if this is the same platform class.
 

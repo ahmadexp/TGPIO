@@ -38,6 +38,14 @@ Full documentation lives in this README and the
 [project wiki](https://github.com/ahmadexp/TGPIO/wiki); run `make help` for
 every load-time option with examples.
 
+## Windows driver
+
+[The Windows driver](windows/README.md) includes the Microsoft-signed
+**TGPIO-TSync 18.0.0.4** x64 release, a control tool and an installer with
+W890 and Z890 board profiles. The driver uses root enumeration, so firmware
+ACPI advertising is optional. The Windows feature coverage and timing
+requirements are documented separately from the Linux features above.
+
 ## Measured Results
 
 Both disciplined 1 PPS outputs on a Calnex Sentinel, differenced per second
