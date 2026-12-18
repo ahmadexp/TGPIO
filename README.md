@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://apps.microsoft.com/detail/9NQJ789T89VQ"><img src="assets/microsoft-store-badge.svg" alt="Get Time Card Studio from the Microsoft Store" width="161" height="44"></a><br>
-  <a href="https://apps.microsoft.com/detail/9NQJ789T89VQ">Time Card Studio for Windows</a> · <a href="windows/README.md#first-time-setup">First-time setup</a>
+  <a href="https://apps.microsoft.com/detail/9NQJ789T89VQ">Time Card Studio for Windows</a>
 </p>
 
 Author: Ahmad Byagowi
@@ -53,14 +53,9 @@ every load-time option with examples.
 
 **Time Card Studio 1.55.1** lets you monitor both motherboard pins, log
 timestamps and measure intervals on Windows 11 x64 without a PCIe Time Card.
+The **TGPIO Control Panel** guides you through hardware setup if needed.
 Get Studio from the [Microsoft Store](https://apps.microsoft.com/detail/9NQJ789T89VQ)
 or download the [offline ZIP](https://github.com/Time-Appliances-Project/Time-Card/releases/tag/windows-studio-v1.55.1).
-
-Open **TGPIO Control Panel**. If you see **Connect TGPIO**, select it to
-start monitoring. If Studio prompts you to [set up your motherboard](windows/README.md#first-time-setup),
-choose **Open setup guide** in the Store app or **Run Hardware Setup** in
-the offline edition. Leave the panel open. Studio checks for up to five
-minutes and connects automatically when the one-time setup finishes.
 
 [The Windows driver](windows/README.md) includes the Microsoft-signed
 **TGPIO-TSync 18.0.0.4** x64 release, a control tool and an installer with
