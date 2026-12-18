@@ -9,12 +9,20 @@ Author: Ahmad Byagowi
 Time Card Studio 1.55 lets you monitor both motherboard pins, log timestamps
 and measure intervals without a PCIe Time Card.
 
+**Hardware Setup is a one-time prerequisite for TGPIO on each PC.** If you
+already configured TGPIO with Hardware Setup 1.55 or later, you can update
+Time Card Studio through the Microsoft Store without rerunning Hardware Setup.
+
+### First-time setup
+
 1. Install [Time Card Studio](https://apps.microsoft.com/detail/9NQJ789T89VQ) from the Microsoft Store.
 2. Run [Time Card Hardware Setup 1.55](https://github.com/Time-Appliances-Project/Time-Card/releases/tag/windows-studio-v1.55.0)
-   as an administrator. Keep the existing TGPIO installation if the signed
-   driver is already configured. Otherwise, select the matching motherboard
-   profile. To change pin settings, grant your Windows account TGPIO configuration access.
-3. Open **Time Card Studio**, select **TGPIO Control Panel**, then **Connect TGPIO**.
+   as an administrator to install or upgrade the hardware broker.
+   Select your motherboard profile to install the signed TGPIO driver.
+   If the driver is already configured, keep the existing TGPIO installation.
+3. Grant your Windows account TGPIO configuration access only if you need
+   to change pin settings. Read-only access is enough for monitoring.
+4. Open **Time Card Studio**, select **TGPIO Control Panel**, then **Connect TGPIO**.
 
 ### TGPIO Control Panel screenshots
 
