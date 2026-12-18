@@ -11,16 +11,22 @@
 
 Author: Ahmad Byagowi
 
-Linux kernel module that exposes Time-Aware GPIO / Timed I/O blocks on systems.
-It also works where system's firmware does not enumerate the ACPI devices.
+TGPIO provides a Linux kernel module and a [Windows driver](windows/README.md)
+for Intel Time-Aware GPIO (Timed I/O). On supported systems, you can capture
+hardware timestamps on input edges and generate periodic output signals.
 
-Each static TGPIO block can be selected independently as:
+Both drivers can use board-specific register addresses even when the system
+firmware does not expose the TGPIO blocks through ACPI.
+
+## Linux kernel module
+
+Choose a mode for each TGPIO block independently.
 
 - `off`: leave the block unused (0).
 - `input`: PTP external timestamp input (1).
 - `output`: PTP periodic output (2).
 
-The default is both blocks as inputs, matching the first working input setup.
+Both blocks default to input mode.
 
 ## Feature Overview
 
