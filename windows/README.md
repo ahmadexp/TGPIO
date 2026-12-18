@@ -8,31 +8,38 @@ Author: Ahmad Byagowi
 
 Time Card Studio 1.55.1 lets you monitor both motherboard pins, log timestamps
 and measure intervals on Windows 11 x64 without a PCIe Time Card.
+The supported boards are **ASUS Pro WS W890E-SAGE SE** and
+**ASUS ROG MAXIMUS Z890 EXTREME**.
+
+Install Studio from the [Microsoft Store](https://apps.microsoft.com/detail/9NQJ789T89VQ)
+or extract the [offline ZIP](https://github.com/Time-Appliances-Project/Time-Card/releases/tag/windows-studio-v1.55.1)
+and run `TimeCardControlCenter.exe`. In **TGPIO Control Panel**, select
+**Connect TGPIO** if available. Monitoring starts immediately and you can
+skip setup.
 
 ### First-time setup
 
-In Time Card Studio, open **TGPIO Control Panel**. If you see **Connect TGPIO**,
-select it to start monitoring. You can skip hardware setup.
+If Studio shows **Set up motherboard timing**, leave the panel open.
+An administrator runs Hardware Setup **once per PC** to install the local
+hardware service and Microsoft-signed TGPIO driver.
 
-If you see **Set up motherboard timing**, leave the panel open. An administrator
-runs Hardware Setup **once per PC**.
+- In the **Microsoft Store** edition, **Open setup guide** brings you here.
+  [Download Time Card Hardware Setup 1.55.0](https://github.com/Time-Appliances-Project/Time-Card/releases/download/windows-studio-v1.55.0/TimeCardHardwareSetup-1.55.0-x64.exe)
+  and run it as administrator.
+- In the **offline edition**, select **Run Hardware Setup** to start the
+  included installer.
 
-| Edition | What to do |
-| --- | --- |
-| [Microsoft Store](https://apps.microsoft.com/detail/9NQJ789T89VQ) | **Open setup guide** brings you here. [Download Time Card Hardware Setup 1.55.0](https://github.com/Time-Appliances-Project/Time-Card/releases/download/windows-studio-v1.55.0/TimeCardHardwareSetup-1.55.0-x64.exe) and run it as administrator. |
-| [Offline ZIP](https://github.com/Time-Appliances-Project/Time-Card/releases/tag/windows-studio-v1.55.1) | Extract all files together before opening `TimeCardControlCenter.exe`. Select **Run Hardware Setup** to launch the included installer. |
-
-1. Confirm that Windows shows **ASIX Electronics Corporation** as the installer
-   publisher. In Hardware Setup, select the motherboard profile shown in Studio.
-2. For monitoring only, leave the account field blank to keep permissions
-   unchanged. To change pin settings, enter your Windows account and select
-   **Allow this account to configure TGPIO pins**.
+1. Check that Windows shows **ASIX Electronics Corporation** as the publisher.
+   In Hardware Setup, select the motherboard profile shown in Studio.
+2. To monitor without changing permissions, clear the prefilled account field.
+   To configure pins, enter the Windows account you use for Studio, choose
+   **Configuration** and check **Allow this account to configure TGPIO pins**.
 3. Select **Install / repair**.
 
-After you select **Open setup guide** or **Run Hardware Setup**, Studio checks
-every five seconds for up to five minutes and connects automatically when
-setup finishes. Leaving the panel stops these checks. If the checks time out,
-select **Check and connect**. Connecting leaves both pins unchanged.
+Studio checks every five seconds for up to five minutes after you select
+either setup button. It connects automatically when the hardware is ready.
+If the checks time out, select **Check and connect**. If you left the panel,
+reopen it and select **Connect TGPIO** when available.
 
 <details>
 <summary>See the first-time setup screens for both editions</summary>
@@ -49,9 +56,8 @@ select **Check and connect**. Connecting leaves both pins unchanged.
 
 ### TGPIO Control Panel screenshots
 
-These screenshots show Time Card Studio 1.55 before you connect to the driver.
-The **Pin controls** tab shows both pins side by side. Connecting lets you
-inspect the pins without changing their configuration.
+The **Pin controls** tab shows both pins side by side. Connecting starts
+monitoring and leaves both pin configurations unchanged.
 
 ![Pin controls for TGPIO 0 and TGPIO 1, including direction, input edge and output timing](../assets/time-card-studio/pin-controls.png)
 
@@ -85,17 +91,19 @@ inspect the pins without changing their configuration.
 
 ## Driver and command-line tool
 
-Windows implementation of the TGPIO driver's hardware layer: a
-root-enumerated KMDF driver (`tgpio.sys`) plus a user-mode control tool
-(`tgpioctl.exe`). Like the Linux reference driver, it does **not** depend on
-firmware ACPI enumeration -- the MMIO bases are registry parameters with the
-same defaults (`0xFE001210` / `0xFE001310`, size `0x38`).
+**Studio users can skip the manual driver installation below.** Hardware
+Setup installs the driver and the broker service Studio uses to access it.
+The standalone PowerShell installer installs only the driver.
 
-Windows has no PTP hardware clock abstraction, so the design differs from
-Linux: the kernel driver is a thin deterministic hardware layer that deals
-only in raw ART cycles (derived from the invariant TSC via CPUID leaf 0x15
-and `IA32_TSC_ADJUST`), and exposes a TSC-bracketed precise crosststamp.
-All wall-clock math lives in `tgpioctl`.
+The Windows package includes a root-enumerated KMDF driver (`tgpio.sys`)
+and a command-line tool (`tgpioctl.exe`). The driver uses the motherboard
+profile's register addresses, so it works even when firmware omits the
+TGPIO devices from ACPI. Each register block spans `0x38` bytes.
+
+The kernel driver works in raw ART cycles. It uses the invariant TSC,
+CPUID leaf `0x15` and `IA32_TSC_ADJUST` to calculate ART time and provides
+a TSC-bracketed cross-timestamp. Applications convert these readings to
+wall-clock time in user space.
 
 ## Microsoft-signed driver, version 18.0.0.4
 
@@ -111,7 +119,8 @@ produces a new binary and needs its own signing process.
 
 ### Install the signed release
 
-Open an x64 PowerShell as Administrator from this directory:
+Open x64 PowerShell as administrator in the repository's `windows` directory.
+Run **only the command matching your motherboard**.
 
 ```powershell
 # ASUS Pro WS W890E-SAGE SE
