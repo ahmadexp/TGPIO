@@ -16,6 +16,42 @@ and measure intervals without a PCIe Time Card.
    profile. To change pin settings, grant your Windows account TGPIO configuration access.
 3. Open **Time Card Studio**, select **TGPIO Control Panel**, then **Connect TGPIO**.
 
+### TGPIO Control Panel screenshots
+
+These screenshots show Time Card Studio 1.55 before you connect to the driver.
+The **Pin controls** tab shows both pins side by side. Connecting lets you
+inspect the pins without changing their configuration.
+
+![Pin controls for TGPIO 0 and TGPIO 1, including direction, input edge and output timing](../assets/time-card-studio/pin-controls.png)
+
+<details>
+<summary><strong>Timestamp log</strong> (hardware timestamps and CSV export)</summary>
+
+![Raw hardware timestamp table with event counters, intervals and phase](../assets/time-card-studio/timestamp-log.png)
+
+</details>
+
+<details>
+<summary><strong>TDC</strong> (time between edges on the two inputs)</summary>
+
+![Time-to-digital measurement controls with start pin selection, cable correction and an interval plot](../assets/time-card-studio/tdc.png)
+
+</details>
+
+<details>
+<summary><strong>Clock &amp; calibration</strong> (output clock and loopback phase calibration)</summary>
+
+![Output scheduling clock, offset, rate trim and loopback phase calibration controls](../assets/time-card-studio/clock-calibration.png)
+
+</details>
+
+<details>
+<summary><strong>Settings &amp; activity</strong> (capture polling and activity log export)</summary>
+
+![Capture polling interval, log size, signal-loss settings and activity log](../assets/time-card-studio/settings-activity.png)
+
+</details>
+
 ## Driver and command-line tool
 
 Windows implementation of the TGPIO driver's hardware layer: a
