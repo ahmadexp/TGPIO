@@ -6,16 +6,46 @@ Author: Ahmad Byagowi
 
 [![Get Time Card Studio from the Microsoft Store](../assets/microsoft-store-badge.svg)](https://apps.microsoft.com/detail/9NQJ789T89VQ)
 
-Time Card Studio 1.55 lets you monitor both motherboard pins, log timestamps
-and measure intervals without a PCIe Time Card.
+Time Card Studio 1.55.1 lets you monitor both motherboard pins, log timestamps
+and measure intervals on Windows 11 x64 without a PCIe Time Card.
 
 ### First-time setup
 
-1. Install [Time Card Studio](https://apps.microsoft.com/detail/9NQJ789T89VQ) from the Microsoft Store.
-2. Run [Time Card Hardware Setup 1.55](https://github.com/Time-Appliances-Project/Time-Card/releases/tag/windows-studio-v1.55.0)
-   **once per PC** as an administrator. Select your motherboard profile.
-   To change pin settings, grant your account TGPIO configuration access.
-3. In **Time Card Studio**, select **TGPIO Control Panel**, then **Connect TGPIO**.
+In Time Card Studio, open **TGPIO Control Panel**. If you see **Connect TGPIO**,
+select it to start monitoring. You can skip hardware setup.
+
+If you see **Set up motherboard timing**, leave the panel open. An administrator
+runs Hardware Setup **once per PC**.
+
+| Edition | What to do |
+| --- | --- |
+| [Microsoft Store](https://apps.microsoft.com/detail/9NQJ789T89VQ) | **Open setup guide** brings you here. [Download Time Card Hardware Setup 1.55.0](https://github.com/Time-Appliances-Project/Time-Card/releases/download/windows-studio-v1.55.0/TimeCardHardwareSetup-1.55.0-x64.exe) and run it as administrator. |
+| [Offline ZIP](https://github.com/Time-Appliances-Project/Time-Card/releases/tag/windows-studio-v1.55.1) | Extract all files together before opening `TimeCardControlCenter.exe`. Select **Run Hardware Setup** to launch the included installer. |
+
+1. Confirm that Windows shows **ASIX Electronics Corporation** as the installer
+   publisher. In Hardware Setup, select the motherboard profile shown in Studio.
+2. For monitoring only, leave the account field blank to keep permissions
+   unchanged. To change pin settings, enter your Windows account and select
+   **Allow this account to configure TGPIO pins**.
+3. Select **Install / repair**.
+
+After you select **Open setup guide** or **Run Hardware Setup**, Studio checks
+every five seconds for up to five minutes and connects automatically when
+setup finishes. Leaving the panel stops these checks. If the checks time out,
+select **Check and connect**. Connecting leaves both pins unchanged.
+
+<details>
+<summary>See the first-time setup screens for both editions</summary>
+
+**Microsoft Store**
+
+![Store edition showing the detected Z890 profile and Open setup guide](../assets/time-card-studio/setup-store.png)
+
+**Offline ZIP**
+
+![Offline edition showing the detected Z890 profile and Run Hardware Setup](../assets/time-card-studio/setup-offline.png)
+
+</details>
 
 ### TGPIO Control Panel screenshots
 
