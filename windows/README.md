@@ -6,12 +6,10 @@ Author: Ahmad Byagowi
 
 [![Get Time Card Studio from the Microsoft Store](../assets/microsoft-store-badge.svg)](https://apps.microsoft.com/detail/9NQJ789T89VQ)
 
-[Time Card Studio](https://apps.microsoft.com/detail/9NQJ789T89VQ) 1.55 or later
-lets you monitor both motherboard pins, log timestamps and measure intervals
-without a PCIe Time Card. The Store listing may also appear under its earlier
-name, **Time Card Control Center**.
+Time Card Studio 1.55 lets you monitor both motherboard pins, log timestamps
+and measure intervals without a PCIe Time Card.
 
-1. Install the app from the Microsoft Store and verify that you have version 1.55 or later.
+1. Install [Time Card Studio](https://apps.microsoft.com/detail/9NQJ789T89VQ) from the Microsoft Store.
 2. Run [Time Card Hardware Setup 1.55](https://github.com/Time-Appliances-Project/Time-Card/releases/tag/windows-studio-v1.55.0)
    as an administrator. Keep the existing TGPIO installation if the signed
    driver is already configured. Otherwise, select the matching motherboard

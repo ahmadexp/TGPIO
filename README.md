@@ -45,9 +45,11 @@ every load-time option with examples.
 
 ## Windows driver
 
-For a graphical interface, use [Time Card Studio](https://apps.microsoft.com/detail/9NQJ789T89VQ)
-1.55 or later with [Time Card Hardware Setup 1.55](https://github.com/Time-Appliances-Project/Time-Card/releases/tag/windows-studio-v1.55.0).
-The TGPIO Control Panel works without a PCIe Time Card.
+[Time Card Studio 1.55](https://apps.microsoft.com/detail/9NQJ789T89VQ) includes a
+TGPIO Control Panel for monitoring pins, logging timestamps and measuring
+intervals without a PCIe Time Card. Install the app from the Microsoft Store
+and run [Time Card Hardware Setup 1.55](https://github.com/Time-Appliances-Project/Time-Card/releases/tag/windows-studio-v1.55.0)
+to connect to the hardware.
 
 [The Windows driver](windows/README.md) includes the Microsoft-signed
 **TGPIO-TSync 18.0.0.4** x64 release, a control tool and an installer with
