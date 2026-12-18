@@ -4,6 +4,11 @@
   <img src="assets/tgpio-logo.svg" alt="TGPIO logo" width="760">
 </p>
 
+<p align="center">
+  <a href="https://apps.microsoft.com/detail/9NQJ789T89VQ"><img src="assets/microsoft-store-badge.svg" alt="Get Time Card Studio from the Microsoft Store" width="161" height="44"></a><br>
+  <a href="https://apps.microsoft.com/detail/9NQJ789T89VQ">Time Card Studio for Windows</a>
+</p>
+
 Author: Ahmad Byagowi
 
 Linux kernel module that exposes Time-Aware GPIO / Timed I/O blocks on systems.
@@ -39,6 +44,10 @@ Full documentation lives in this README and the
 every load-time option with examples.
 
 ## Windows driver
+
+For a graphical interface, use [Time Card Studio](https://apps.microsoft.com/detail/9NQJ789T89VQ)
+1.55 or later with [Time Card Hardware Setup 1.55](https://github.com/Time-Appliances-Project/Time-Card/releases/tag/windows-studio-v1.55.0).
+The TGPIO Control Panel works without a PCIe Time Card.
 
 [The Windows driver](windows/README.md) includes the Microsoft-signed
 **TGPIO-TSync 18.0.0.4** x64 release, a control tool and an installer with
