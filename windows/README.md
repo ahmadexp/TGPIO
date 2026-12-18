@@ -24,7 +24,7 @@ An administrator runs Hardware Setup **once per PC** to install the local
 hardware service and Microsoft-signed TGPIO driver.
 
 - In the **Microsoft Store** edition, **Open setup guide** brings you here.
-  [Download Time Card Hardware Setup 1.55.0](https://github.com/Time-Appliances-Project/Time-Card/releases/download/windows-studio-v1.55.0/TimeCardHardwareSetup-1.55.0-x64.exe)
+  [Download Time Card Hardware Setup](https://github.com/Time-Appliances-Project/Time-Card/releases/download/windows-studio-v1.55.0/TimeCardHardwareSetup-1.55.0-x64.exe)
   and run it as administrator.
 - In the **offline edition**, select **Run Hardware Setup** to start the
   included installer.
