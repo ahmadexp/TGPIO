@@ -63,3 +63,13 @@ jobs:
           make -C "$KDIR" M="$PWD/src" modules
           python3 "$KDIR/scripts/clang-tools/gen_compile_commands.py" -d "$PWD/src" || true
           clang-tidy -p "$PWD/src" src/tgpio-ptp-input.c
+
+  windows-profiles:
+    runs-on: windows-2022
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check signed driver catalog and motherboard profiles without installing
+        shell: powershell
+        run: .\windows\tests\test-board-profiles.ps1
