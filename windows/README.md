@@ -8,8 +8,12 @@ Author: Ahmad Byagowi
 
 Time Card Studio 1.55.1 lets you monitor both motherboard pins, log timestamps
 and measure intervals on Windows 11 x64 without a PCIe Time Card.
-The supported boards are **ASUS Pro WS W890E-SAGE SE** and
-**ASUS ROG MAXIMUS Z890 EXTREME**.
+The Windows driver installer supports **ASUS Pro WS W890E-SAGE SE**,
+**ASUS ROG MAXIMUS Z890 EXTREME** and **ASUS ProArt Z890-CREATOR WIFI**.
+For ProArt, follow the [board-specific instructions](#proart-z890-creator-wifi).
+See the [additional ASUS and ASRock models](#asus-and-asrock-motherboard-coverage)
+for the rest of the PTM Readiness list. The linked Studio and Hardware Setup
+releases predate ProArt and the nine additional models.
 
 Install Studio from the [Microsoft Store](https://apps.microsoft.com/detail/9NQJ789T89VQ)
 or extract the [offline ZIP](https://github.com/Time-Appliances-Project/Time-Card/releases/tag/windows-studio-v1.55.1)
@@ -126,14 +130,14 @@ Run **only the command matching your motherboard**.
 # ASUS Pro WS W890E-SAGE SE
 .\Install-SignedDriver.ps1 -Profile W890
 
-# ASUS ROG MAXIMUS Z890 EXTREME
+# ASUS ROG MAXIMUS Z890 EXTREME or ProArt Z890-CREATOR WIFI
 .\Install-SignedDriver.ps1 -Profile Z890
 ```
 
 Choose the profile for the actual motherboard. The installer verifies the
 package checksums and Microsoft catalog, creates or locates `ROOT\TGPIO`,
 keeps the device disabled while binding the driver and setting the address
-profile, then enables it and reads both blocks. It does not change boot or
+profile, then enables it and reads each configured block. It does not change boot or
 Windows security settings and does not arm either pin.
 
 To check the package and motherboard without installing:
@@ -146,6 +150,84 @@ To check the package and motherboard without installing:
 |---|---|---|---|---|
 | W890 | ASUS Pro WS W890E-SAGE SE, BIOS 0603 | `0xF6801210` | `0xF6801310` | Wired loopback before and after warm restart; 10 captured rising edges per run, all nine intervals 25,000,000 ART ticks |
 | Z890 | ASUS ROG MAXIMUS Z890 EXTREME, BIOS 3401 | `0xFE001210` | `0xFE001310` | Driver installation and read-only interface checks on Windows build 26300; loopback and warm restart remain unqualified |
+| Z890 | ASUS ProArt Z890-CREATOR WIFI | `0xFE001210` | `0xFE001310` | Reported working by the board owner. No Windows loopback or restart measurements recorded here. |
+
+## ASUS and ASRock motherboard coverage
+
+The board owner tested TGPIO on these nine additional models. The table
+separates the signal routing reported in the survey from Windows software
+checks. A signal under the BGA does not provide an external header.
+
+| Manufacturer | Windows product name | Survey label | TGPIO access |
+| --- | --- | --- | --- |
+| ASRock | SP2C741D16-2T | SP2C741D16-2T | Two U.FL connectors |
+| ASRock | W790D8UD-1L1N2T/BCM | W790D8UD-1L1N2T/BCM | Two U.FL connectors |
+| ASUS | Pro WS W790E-SAGE SE | W790SE | One signal under BGA |
+| ASUS | ROG MAXIMUS Z790 EXTREME | Z790 Maximus Extreme | One signal under BGA |
+| ASUS | ROG STRIX Z690-I GAMING WIFI | Z690-I | One signal under BGA |
+| ASUS | ROG STRIX Z790-G GAMING WIFI | Z790-G WIFI | One signal under BGA |
+| ASUS | ROG MAXIMUS Z690 EXTREME | Z690-Extreme | One signal under BGA |
+| ASUS | Pro WS W790-ACE | W790-ACE | One signal under BGA |
+| ASUS | ROG STRIX Z790-I GAMING WIFI | Z790-I | One signal under BGA |
+
+The two ASRock models use `FE00Dual` with blocks 0 and 1 at `0xFE001210`
+and `0xFE001310`. The seven ASUS models below use `FE00Single` with only
+block 0 at `0xFE001210`. These mappings come from the owner's tests.
+Single-block setup disables the second block. Dual-input TDC requires two blocks.
+
+Only the full listed product names select a board. Matching ignores case and
+outer spaces. The ASRock W790D8UD-1L1N is a different model. The
+[W790D8UD manual](https://download.asrock.com/Manual/W790D8UD-1L1N2TBCM.pdf)
+specifies the two TGPIO headers for the 1L1N2T/BCM variant.
+
+Adapted from the [PTM Readiness table](https://github.com/Time-Appliances-Project/wiki/wiki/PTM-Readiness) by the Open Compute Project Foundation and contributors ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Model names are expanded for Windows and grouped by physical access.
+
+Use the updated installer. Run the matching check in Windows PowerShell.
+Verify the exact model, valid catalog, block count and addresses before
+running the same command without `-ValidateOnly` as administrator.
+
+```powershell
+# ASRock SP2C741D16-2T or W790D8UD-1L1N2T/BCM
+.\Install-SignedDriver.ps1 -Profile FE00Dual -ValidateOnly
+
+# The seven ASUS models in the table above
+.\Install-SignedDriver.ps1 -Profile FE00Single -ValidateOnly
+```
+
+Check `tgpioctl.exe info` and `tgpioctl.exe status 0` after installation.
+Check `status 1` only for a two-block profile. Use the updated Studio and
+broker for the graphical controls. The original signed driver stays unchanged.
+
+### ProArt Z890-CREATOR WIFI
+
+Use the updated installer from this repository. The original release ZIP
+and Hardware Setup 1.55 predate the ProArt profile. The signed driver files
+are unchanged. The Studio panel requires both the updated app and broker.
+The command-line utility can read the driver independently.
+
+Start with a non-installing check from the `windows` directory.
+
+```powershell
+.\Install-SignedDriver.ps1 -Profile Z890 -ValidateOnly
+```
+
+The check validates the catalog, package hashes and exact board name.
+It displays the expected addresses without probing hardware. Confirm the
+address pair against the target firmware before installation. A chipset
+label or PTM support alone cannot establish the address map.
+
+After installation, use elevated x64 PowerShell to check both blocks.
+
+```powershell
+$ctl = '.\releases\18.0.0.4\Tools\tgpioctl.exe'
+& $ctl info
+& $ctl status 0
+& $ctl status 1
+& $ctl info
+```
+
+Check that the addresses match the table and the ART counter advances.
+These queries leave the pins unchanged.
 
 **ACPI advertising is optional.** The Z890 validation system does not expose
 the TGPIO ACPI nodes. A missing ACPI device does not establish absence of the
