@@ -59,7 +59,9 @@ or download the [offline ZIP](https://github.com/Time-Appliances-Project/Time-Ca
 
 [The Windows driver](windows/README.md) includes the Microsoft-signed
 **TGPIO-TSync 18.0.0.4** x64 release, a control tool and an installer with
-W890 and Z890 board profiles. The driver uses root enumeration, so firmware
+W890 and Z890 board profiles. The Z890 profile covers the ROG MAXIMUS
+Z890 EXTREME and [ProArt Z890-CREATOR WIFI](windows/README.md#proart-z890-creator-wifi).
+The driver uses root enumeration, so firmware
 ACPI advertising is optional. The Windows feature coverage and timing
 requirements are documented separately from the Linux features above.
 

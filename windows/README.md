@@ -8,8 +8,10 @@ Author: Ahmad Byagowi
 
 Time Card Studio 1.55.1 lets you monitor both motherboard pins, log timestamps
 and measure intervals on Windows 11 x64 without a PCIe Time Card.
-The supported boards are **ASUS Pro WS W890E-SAGE SE** and
-**ASUS ROG MAXIMUS Z890 EXTREME**.
+The Windows driver installer supports **ASUS Pro WS W890E-SAGE SE**,
+**ASUS ROG MAXIMUS Z890 EXTREME** and **ASUS ProArt Z890-CREATOR WIFI**.
+For ProArt, follow the [board-specific instructions](#proart-z890-creator-wifi).
+The earlier Studio and Hardware Setup releases linked below predate ProArt support.
 
 Install Studio from the [Microsoft Store](https://apps.microsoft.com/detail/9NQJ789T89VQ)
 or extract the [offline ZIP](https://github.com/Time-Appliances-Project/Time-Card/releases/tag/windows-studio-v1.55.1)
@@ -126,7 +128,7 @@ Run **only the command matching your motherboard**.
 # ASUS Pro WS W890E-SAGE SE
 .\Install-SignedDriver.ps1 -Profile W890
 
-# ASUS ROG MAXIMUS Z890 EXTREME
+# ASUS ROG MAXIMUS Z890 EXTREME or ProArt Z890-CREATOR WIFI
 .\Install-SignedDriver.ps1 -Profile Z890
 ```
 
@@ -146,6 +148,38 @@ To check the package and motherboard without installing:
 |---|---|---|---|---|
 | W890 | ASUS Pro WS W890E-SAGE SE, BIOS 0603 | `0xF6801210` | `0xF6801310` | Wired loopback before and after warm restart; 10 captured rising edges per run, all nine intervals 25,000,000 ART ticks |
 | Z890 | ASUS ROG MAXIMUS Z890 EXTREME, BIOS 3401 | `0xFE001210` | `0xFE001310` | Driver installation and read-only interface checks on Windows build 26300; loopback and warm restart remain unqualified |
+| Z890 | ASUS ProArt Z890-CREATOR WIFI | `0xFE001210` | `0xFE001310` | Reported working by the board owner. No Windows loopback or restart measurements recorded here. |
+
+### ProArt Z890-CREATOR WIFI
+
+Use the updated installer from this repository. The original release ZIP
+and Hardware Setup 1.55 predate the ProArt profile. The signed driver files
+are unchanged. The Studio panel requires both the updated app and broker.
+The command-line utility can read the driver independently.
+
+Start with a non-installing check from the `windows` directory.
+
+```powershell
+.\Install-SignedDriver.ps1 -Profile Z890 -ValidateOnly
+```
+
+The check validates the catalog, package hashes and exact board name.
+It displays the expected addresses without probing hardware. Confirm the
+address pair against the target firmware before installation. A chipset
+label or PTM support alone cannot establish the address map.
+
+After installation, use elevated x64 PowerShell to check both blocks.
+
+```powershell
+$ctl = '.\releases\18.0.0.4\Tools\tgpioctl.exe'
+& $ctl info
+& $ctl status 0
+& $ctl status 1
+& $ctl info
+```
+
+Check that the addresses match the table and the ART counter advances.
+These queries leave the pins unchanged.
 
 **ACPI advertising is optional.** The Z890 validation system does not expose
 the TGPIO ACPI nodes. A missing ACPI device does not establish absence of the
