@@ -14,7 +14,7 @@ function Test-Board([string[]]$MockBoardNames,[string]$Profile,[string]$First,[s
         throw
     }
     if (!$First -or $info.Profile -ne $Profile -or $info.Block0 -ne $First -or
-        $info.Block1 -ne $Second -or $info.Catalog -ne 'Valid') { throw "Invalid profile for $MockBoardNames" }
+        [string]$info.Block1 -ne $Second -or $info.BlockCount -ne (1+[int][bool]$Second) -or $info.Catalog -ne 'Valid') { throw "Invalid profile for $MockBoardNames" }
 }
 $pro='ProArt Z890-CREATOR WIFI'
 Test-Board $pro Z890 '0xFE001210' '0xFE001310'
@@ -28,4 +28,27 @@ Test-Board 'ProArt Z890-CREATOR WIFI II' Z890
 Test-Board 'Z890' Z890
 Test-Board @($pro,'Other') Z890
 Test-Board @() Z890
-'PASS signed catalog and 11 simulated motherboard checks'
+foreach ($model in 'SP2C741D16-2T','W790D8UD-1L1N2T/BCM') {
+    Test-Board $model FE00Dual '0xFE001210' '0xFE001310'
+    Test-Board $model FE00Single
+    Test-Board $model Z890
+}
+foreach ($model in @(
+    'Pro WS W790E-SAGE SE',
+    'ROG MAXIMUS Z790 EXTREME',
+    'ROG STRIX Z690-I GAMING WIFI',
+    'ROG STRIX Z790-G GAMING WIFI',
+    'ROG MAXIMUS Z690 EXTREME',
+    'Pro WS W790-ACE',
+    'ROG STRIX Z790-I GAMING WIFI')) {
+    Test-Board $model FE00Single '0xFE001210'
+    Test-Board $model FE00Dual
+    Test-Board $model Z890
+}
+Test-Board '  pro ws w790-ace  ' FE00Single '0xFE001210'
+Test-Board 'W790D8UD-1L1N' FE00Dual
+Test-Board 'SP2C741D16X-2T' FE00Dual
+Test-Board 'ROG STRIX Z790-I GAMING WIFI II' FE00Single
+Test-Board 'Z690-I' FE00Single
+Test-Board 'ROG MAXIMUS Z890 EXTREME' FE00Dual
+'PASS signed catalog and 44 simulated motherboard checks'
